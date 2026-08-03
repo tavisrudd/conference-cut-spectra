@@ -44,17 +44,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "3cee1dc487e8fadd4670f63f9311e295de06de65930ae40c99002ec871548ea5",
+      "sha256": "51921409aa9b00d5722c5d2dd0f4eb457feb2d050ef68dc6f412f6400f1ca217",
       "source_blob": null
     },
     {
-      "bytes": 1544,
+      "bytes": 1653,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "519f21cf8da352debe25772a1d8561e1bde34e7be98e797cd349f24ccf14734b",
-      "source_blob": "b72d7a4869c0933ca8cb4fa55578dfa1e6f2f496"
+      "sha256": "c838846e922f05b25a29dcb67ae731217b5da8d0ac3b315f69941514148f2aac",
+      "source_blob": "5678b45907b447470a338891935f183bc4c9f712"
     },
     {
       "bytes": 5730,
@@ -250,5 +250,5 @@
   "repository": "golden-quantum-statistics",
   "repository_map_sha256": "328166a2903fce18485507b2120f3a3938f9001925e80beda7b333260398202f",
   "schema_version": 1,
-  "source_commit": "93e5dd45c4b86e6fddd437fb276bb1e56d2dc15e"
+  "source_commit": "5d37d131abb8af61cd6324d819fa4b0565134a6c"
 }
