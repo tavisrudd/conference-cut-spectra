@@ -2,7 +2,7 @@
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
-  "exporter_blob": "d38f45b035738e161b53233b597538b885c4d039",
+  "exporter_blob": "ffd92a23f6a8d0a0a83af21d7a4adf8f8daf5821",
   "files": [
     {
       "bytes": 108,
@@ -13,13 +13,13 @@
       "source_blob": null
     },
     {
-      "bytes": 1169,
+      "bytes": 1285,
       "mode": "100644",
       "path": ".zenodo.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "b88e49f3159c5f79387717588f410e9e545ced7f1c9b22c38cc9ec9f99424014",
-      "source_blob": "f1f54a88a0eda8afc9f1e8f02d0ec4aef71a6ff7"
+      "sha256": "09e3a055c7aa065b6cc6a896d7c6f3e6b5b86ac187baa62d1c88bf54382c7809",
+      "source_blob": "4007ee28a4d64c2e515e85c1ba82e91f949024a9"
     },
     {
       "bytes": 470,
@@ -31,57 +31,57 @@
       "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
     },
     {
-      "bytes": 1436,
+      "bytes": 1490,
       "mode": "100644",
       "path": "Makefile",
       "rewrites": [],
       "role": "support",
-      "sha256": "841f8a27d30371c1ecc069166755a62a107bdd129cc228343bf08b6fb33e5f11",
-      "source_blob": "ea35b36058c65932e39ca7a1b863b695b3163647"
+      "sha256": "90fc0c1c1da701aeab57ca2338f770176fbc101971331a2284b509542da1f94c",
+      "source_blob": "73b58a0a45037ef2a58173c3364ab7e0351db150"
     },
     {
       "bytes": 306,
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "4ab5680121455710aceb8fd560e46f05d5f1c9f4f35716f07e8e09299b1fa1dc",
+      "sha256": "d6e83686af34d79f270ee1bbbfbf8623c839e98b92f204b24ea1c4ac042f9418",
       "source_blob": null
     },
     {
-      "bytes": 1163,
+      "bytes": 1488,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "f3771462fd33e555569e626475d707add5293825986fae9e621db2f541836c2a",
-      "source_blob": "7a24c20864a52fe37b5496323bcf49322e98558a"
+      "sha256": "b1da5c8387bd7d5937e1bffa458b08560955027bb8ebe5ac9c4647a490a1a405",
+      "source_blob": "cc0ab581305c6885e7521e422a80dc0e7c54297f"
     },
     {
-      "bytes": 4926,
+      "bytes": 5730,
       "mode": "100644",
       "path": "SUBMISSION.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "44d2f32ac64643ab26eb13d7acd2e2980911f83dc3bd8fd401d718db093e4f53",
-      "source_blob": "ff07772671a44696264fa08f9693bd9c26541b8c"
+      "sha256": "714a42b2e99f98bee71c1beacbbb1fcf527c62408a898566a54d983bd35ff0de",
+      "source_blob": "41d2da34563de1b0adb7f64136ab1bc9ba019878"
     },
     {
-      "bytes": 127436,
+      "bytes": 145927,
       "mode": "100644",
       "path": "golden_quantum_statistics.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "877e9e6b0c418c23a30852c18129ef1587cc3160effd49984377fc0903e72a6b",
-      "source_blob": "55da291fb82b646f2b091a413ebd38016d8a817a"
+      "sha256": "316d3d17bc7f15f564917b6348c3b8fa24af1bcf3fcc60b69e74d712a6604bbc",
+      "source_blob": "cb64dffdd8ff14006a13e4dff479418d8b31a5dc"
     },
     {
-      "bytes": 46967,
+      "bytes": 54313,
       "mode": "100644",
       "path": "golden_quantum_statistics.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "3e865420865860f8a73e050d929ce5e60bd478ae755dcae2b507dcbf73778e97",
-      "source_blob": "244f61e5c0c244ed1ee783e194295928f627a6d1"
+      "sha256": "1c1cae140fd42ce6a1cdd09c243965f66e914df4164cc9983bee8f31945fd07a",
+      "source_blob": "784b3307402b564afe589ee81878dbe191a723ee"
     },
     {
       "bytes": 168,
@@ -102,22 +102,22 @@
       "source_blob": "c795609e1ffd27f210a59a478c17c77a4ecd3804"
     },
     {
-      "bytes": 2728,
+      "bytes": 2927,
       "mode": "100644",
       "path": "verification/EVIDENCE.md",
       "rewrites": [],
       "role": "verification",
-      "sha256": "42e5c86ce572f8d0d90b15851924b776fc657b341ed9cdbcada1b27f96d4207d",
-      "source_blob": "89c7c5f6022bd977ab658cb8a5491eb5f72c57c2"
+      "sha256": "04ae8fc3486b38f396a52c6431a70fb0e3ff9135013f63e05a27a412cd2af357",
+      "source_blob": "5e85b02a53a22b96b1c9d34c88706a2e359e6cd3"
     },
     {
-      "bytes": 1857,
+      "bytes": 1998,
       "mode": "100644",
       "path": "verification/README.md",
       "rewrites": [],
       "role": "verification",
-      "sha256": "c0e99d3ca94d92360e90083ec153d90635d369ae6dcaea5824a3bb17bd94b986",
-      "source_blob": "7d87e1d0015cdfab61e1ff65647f582baec7d3de"
+      "sha256": "28185ef880145d1e0165ba3b4e3cfeed927912c01e4048e551494cb87a0b5c96",
+      "source_blob": "1507fbbc16b6a6a4b0876fcf401abd6820ee351b"
     },
     {
       "bytes": 14269,
@@ -147,31 +147,31 @@
       "source_blob": "2276ac1700b68e4811a15154c78399d74cf62ed3"
     },
     {
-      "bytes": 331349,
+      "bytes": 333438,
       "mode": "100644",
       "path": "verification/evidence/boson_fermion_complement.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "5b3b08c07b50ea349ff7e2eebd76ef64d83589cc68cae6415d0c05251349c2eb",
-      "source_blob": "189054ed24e5fbb77e1b1fb05d6eb5acd059e6ec"
+      "sha256": "1989fc56e7b4eaa9d8598b1b818d3027173238630ffc6561618f89346d12dbd0",
+      "source_blob": "c7e36be32eb33ad7c64aedd655443cafc9e30c2a"
     },
     {
-      "bytes": 15375,
+      "bytes": 18431,
       "mode": "100644",
       "path": "verification/evidence/boson_fermion_complement.py",
       "rewrites": [],
       "role": "verification",
-      "sha256": "9fc635ae57613aca9a2e86a26aa095a27a8b7b1cdf815feadc1da66ca30a88ef",
-      "source_blob": "4b13950f7ddbc1c79af6eb963ccd27026cc4ad18"
+      "sha256": "316739532824a0899cc95adaf277ffd16e65438aefb7b82fd70e80bffd8ddfb7",
+      "source_blob": "eb8b4654fa19cdc9590856d881c76ba265b8d3fc"
     },
     {
-      "bytes": 3785,
+      "bytes": 6360,
       "mode": "100644",
       "path": "verification/evidence/boson_fermion_complement_replay.py",
       "rewrites": [],
       "role": "verification",
-      "sha256": "2f9b72876aeb4b659b925d27ff375fdfaeed9c377e355fdb8209722cb8e75283",
-      "source_blob": "f5158b27fb08a8b5276aef5c11dbc8662bf81b52"
+      "sha256": "0d6706c87b90850d5e478bce6a4aa25d5add791d2ca79681230544b04af28644",
+      "source_blob": "6209dc1f51193ae322291fe8facc11753a4d5801"
     },
     {
       "bytes": 12548,
@@ -201,22 +201,22 @@
       "source_blob": "d8d2dc8513484f27cf3845503a7ca8f31900b85e"
     },
     {
-      "bytes": 9202,
+      "bytes": 10104,
       "mode": "100644",
       "path": "verification/evidence_certificate.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "2ef877e90629eac1b45061dd05ceb09b394bac1702603a905a3443f86784c965",
-      "source_blob": "8ed9f0ae6f1f3f111c92bd8011e838e041a4ab0a"
+      "sha256": "592c10c67616c26bc55c9a9aa5f0357d679b79e6fe8b62639d579b45d417501a",
+      "source_blob": "6f78a4e76893a03e98b38c636c5f25e82e7620d9"
     },
     {
-      "bytes": 2887,
+      "bytes": 2888,
       "mode": "100644",
       "path": "verification/evidence_manifest.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "31e6d07288bcc263675fff6d5bddd9eaa5a39cea9d0857213912753c7a39f060",
-      "source_blob": "1fbe523c696c53db714e1cd813b2cf281601c5be"
+      "sha256": "3f07ca7205bb7146f475a973b5fc553e8a8e3b8f37ee937f961a4cfddf497e7a",
+      "source_blob": "8306d872c705ed6f528669a3ad13d3f79d0e4c56"
     },
     {
       "bytes": 1499,
@@ -228,13 +228,13 @@
       "source_blob": "d6940a870427fa412f6e8309387f9cf9f6a6a0ea"
     },
     {
-      "bytes": 13634,
+      "bytes": 15269,
       "mode": "100644",
       "path": "verification/verify.py",
       "rewrites": [],
       "role": "verification",
-      "sha256": "8cd027702e504469e1e5010f466f71670cd22cb924b1bb0b92b3168ffe37df31",
-      "source_blob": "7f171be1d78b63098a71bcf92d898e9737f04a37"
+      "sha256": "5c90a68e496f97de24ab02956b644f532941dca9fe58131e66189bbc65144e13",
+      "source_blob": "41071d1e487a8757a227f0600b1c18e962fbb309"
     }
   ],
   "github": "tavisrudd/golden-quantum-statistics",
@@ -245,9 +245,10 @@
   "paper_ids": [
     "golden_quantum_statistics"
   ],
-  "paper_registry_sha256": "ffbad458fb10db264527156743cb21935c257fea078c220573d4aad85e5499fc",
+  "paper_registry_sha256": "bca40b9098e96207bca3c2d7fda28c2dd2b480c6f8450f75780360e78b92a586",
+  "release_output_policy": "immutable-source",
   "repository": "golden-quantum-statistics",
-  "repository_map_sha256": "7edc17cdc004f170a8543b64ceba813a2aa4de563e8b48d30e8c70c6f52baa05",
+  "repository_map_sha256": "328166a2903fce18485507b2120f3a3938f9001925e80beda7b333260398202f",
   "schema_version": 1,
-  "source_commit": "7eee6069cced17b24b6d6ee29b61354d0ed25b99"
+  "source_commit": "3c5c72dd8c259cca10cf1a024caf4766277a1e85"
 }
