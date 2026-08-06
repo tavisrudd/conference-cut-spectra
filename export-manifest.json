@@ -31,20 +31,20 @@
       "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
     },
     {
-      "bytes": 1490,
+      "bytes": 1790,
       "mode": "100644",
       "path": "Makefile",
       "rewrites": [],
       "role": "support",
-      "sha256": "90fc0c1c1da701aeab57ca2338f770176fbc101971331a2284b509542da1f94c",
-      "source_blob": "73b58a0a45037ef2a58173c3364ab7e0351db150"
+      "sha256": "5fcb8b3bac6cf2fba01f22197cb5d073fa64ec4e2ec8cd93d42b0c48ff0aa358",
+      "source_blob": "2c35d84fb434682b06e44d0edf8d3f7634f5eaba"
     },
     {
       "bytes": 306,
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "dda5fd726162cb8aa98d3dfc582249d5ff91eca14b4e0abb0f13ed7187babeea",
+      "sha256": "8b0b70858f3835960de9f1d5fc8ebc603488ebfedb4f4d825c85f4aa6df685ab",
       "source_blob": null
     },
     {
@@ -66,13 +66,31 @@
       "source_blob": "41d2da34563de1b0adb7f64136ab1bc9ba019878"
     },
     {
-      "bytes": 146431,
+      "bytes": 567,
+      "mode": "100644",
+      "path": "flake.lock",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "9ae203c10f2e27ff1a11363a02ac43747d9766f8f17c975b5d825ed480d120cc",
+      "source_blob": "c06115a1e8e270fb2772ce0ef216d75ab95e492f"
+    },
+    {
+      "bytes": 2629,
+      "mode": "100644",
+      "path": "flake.nix",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "9717287b35144a3e671f9b380b6bbaf4c8ec8da9561f5b2cc41fb2d51948c858",
+      "source_blob": "9d2f79dc11c9c405ea4f25266f03dbeede09245d"
+    },
+    {
+      "bytes": 146417,
       "mode": "100644",
       "path": "golden_quantum_statistics.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "a12996a2925c75fdf24d82af9f0996f26121b53956a4f6f0a1034e94027418e0",
-      "source_blob": "ddf94c06ec5eb9d788c310d35af6f1f00f8a3d60"
+      "sha256": "ec706743b848d42186499ca70dd8a1dae43b6fc387939682fa583dce4cc53eb0",
+      "source_blob": "b769a951d2c3e6f8d069b7cd6f36743487d00d0f"
     },
     {
       "bytes": 54531,
@@ -118,6 +136,15 @@
       "role": "verification",
       "sha256": "28185ef880145d1e0165ba3b4e3cfeed927912c01e4048e551494cb87a0b5c96",
       "source_blob": "1507fbbc16b6a6a4b0876fcf401abd6820ee351b"
+    },
+    {
+      "bytes": 4892,
+      "mode": "100644",
+      "path": "verification/check_manuscript_build.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "1659d840c185aca2924275ec0eebb5454c33bd603769535fe228fdea7728cc4e",
+      "source_blob": "5e209a656ab51ddf29572649f973e14a29b90d1c"
     },
     {
       "bytes": 14269,
@@ -210,13 +237,13 @@
       "source_blob": "6f78a4e76893a03e98b38c636c5f25e82e7620d9"
     },
     {
-      "bytes": 2888,
+      "bytes": 3047,
       "mode": "100644",
       "path": "verification/evidence_manifest.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "203ae4d2fa790c31bc4624bac5dcce97d7e90f8c1604f5182b16c812642f0343",
-      "source_blob": "b969a3efb1c8a0a88d824fad447b51321aae940a"
+      "sha256": "2e9d7eb4028913e44a8a24fd5c12713f9a7c044ecab4ef440e84ffac36fdc3e2",
+      "source_blob": "56d70190e0332bc9d532eec3e46e653a110eaffc"
     },
     {
       "bytes": 1499,
@@ -228,13 +255,13 @@
       "source_blob": "d6940a870427fa412f6e8309387f9cf9f6a6a0ea"
     },
     {
-      "bytes": 15269,
+      "bytes": 15375,
       "mode": "100644",
       "path": "verification/verify.py",
       "rewrites": [],
       "role": "verification",
-      "sha256": "5c90a68e496f97de24ab02956b644f532941dca9fe58131e66189bbc65144e13",
-      "source_blob": "41071d1e487a8757a227f0600b1c18e962fbb309"
+      "sha256": "8f2b26a4c004301bddd721e1a460313bfc53720c866f3a5add670910e9a05b37",
+      "source_blob": "8f259b4b9aa63f8a5bf85aa7187ff3fb4952a946"
     }
   ],
   "github": "tavisrudd/golden-quantum-statistics",
@@ -250,5 +277,5 @@
   "repository": "golden-quantum-statistics",
   "repository_map_sha256": "59230e8d90cbd3a647c7577061816d50d5f3d2fa9ffa1a21e9d6da3c5251fba9",
   "schema_version": 1,
-  "source_commit": "83c162a23d99825eda93fdd702e06cb8c4ad2b31"
+  "source_commit": "8450caa9919558ccac42d15373d6234cbe5078db"
 }
