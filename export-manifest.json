@@ -2,7 +2,7 @@
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
-  "exporter_blob": "ffd92a23f6a8d0a0a83af21d7a4adf8f8daf5821",
+  "exporter_blob": "7bc6af6a40123bfa071466d9ed3faeaafb7e8d60",
   "files": [
     {
       "bytes": 108,
@@ -13,13 +13,13 @@
       "source_blob": null
     },
     {
-      "bytes": 1285,
+      "bytes": 1342,
       "mode": "100644",
       "path": ".zenodo.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "09e3a055c7aa065b6cc6a896d7c6f3e6b5b86ac187baa62d1c88bf54382c7809",
-      "source_blob": "4007ee28a4d64c2e515e85c1ba82e91f949024a9"
+      "sha256": "a7c7c73eb2516aff8d7413e7b881e9d264310f3b1303f4f0714fc66b86977c9a",
+      "source_blob": "e6b15a061154d88c1638d2ea6ce0a2dc7f59353c"
     },
     {
       "bytes": 470,
@@ -44,17 +44,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "4c001e69cdf4db892d6030e6e935d13c00e7972cf668e1d470667cc21cb3e218",
+      "sha256": "a2dc45a6ae7ec4eb77650fe84be5b3537288d2358d80dfe45892b5e4c9d4e0c7",
       "source_blob": null
     },
     {
-      "bytes": 1653,
+      "bytes": 1730,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "c838846e922f05b25a29dcb67ae731217b5da8d0ac3b315f69941514148f2aac",
-      "source_blob": "5678b45907b447470a338891935f183bc4c9f712"
+      "sha256": "5cf99e048a4308e3493af41f8f5c720621aa495608556162985bf8bf7178759a",
+      "source_blob": "b22dc8a938a491c4275ee400c4d075a6225a8de7"
     },
     {
       "bytes": 5730,
@@ -245,10 +245,10 @@
   "paper_ids": [
     "golden_quantum_statistics"
   ],
-  "paper_registry_sha256": "bca40b9098e96207bca3c2d7fda28c2dd2b480c6f8450f75780360e78b92a586",
+  "paper_registry_sha256": "5f4582b32c009ec3446aa55f3f34974dd7d2e33ac56c44a346ebf6971cdd4f8c",
   "release_output_policy": "immutable-source",
   "repository": "golden-quantum-statistics",
-  "repository_map_sha256": "328166a2903fce18485507b2120f3a3938f9001925e80beda7b333260398202f",
+  "repository_map_sha256": "1bdb09c56a03b75d686d0267263cefe6b18befe52a3bbbc522bbc9b68b74c8ba",
   "schema_version": 1,
-  "source_commit": "399e240420ff7b8a19e0019091f7e6bcbc3f882c"
+  "source_commit": "deebf928d75ee53e4dd21c6b2779c077b9d7c42c"
 }
