@@ -44,7 +44,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "a2dc45a6ae7ec4eb77650fe84be5b3537288d2358d80dfe45892b5e4c9d4e0c7",
+      "sha256": "dda5fd726162cb8aa98d3dfc582249d5ff91eca14b4e0abb0f13ed7187babeea",
       "source_blob": null
     },
     {
@@ -245,10 +245,10 @@
   "paper_ids": [
     "golden_quantum_statistics"
   ],
-  "paper_registry_sha256": "5f4582b32c009ec3446aa55f3f34974dd7d2e33ac56c44a346ebf6971cdd4f8c",
+  "paper_registry_sha256": "603ca0770496b2e4fcbdb4cf5db5126a70f5ed52d5f7e1789d70e3fb83c0f21d",
   "release_output_policy": "immutable-source",
   "repository": "golden-quantum-statistics",
-  "repository_map_sha256": "1bdb09c56a03b75d686d0267263cefe6b18befe52a3bbbc522bbc9b68b74c8ba",
+  "repository_map_sha256": "59230e8d90cbd3a647c7577061816d50d5f3d2fa9ffa1a21e9d6da3c5251fba9",
   "schema_version": 1,
-  "source_commit": "deebf928d75ee53e4dd21c6b2779c077b9d7c42c"
+  "source_commit": "83c162a23d99825eda93fdd702e06cb8c4ad2b31"
 }
