@@ -1,6 +1,6 @@
 {
-  "title": "Exchange landscapes, orientation, and rigidity in the Golden six-mode conference interferometer",
-  "description": "This preprint identifies what a one-particle transfer retains under unframed, oriented, and phase-calibrated port descriptions. It proves that balanced exchange spectra of symmetric conference matrices are normalized cross-Gram spectra and are cut-independent only through half-size three, making order six the unique nontrivial uniform case. For the Golden transfer it proves the exact continuous-control optimum, a Hermitian holonomy Pareto segment, squared-spectrum rigidity, and quantitative stability to the real conference orbit. Calibrated determinant-sign coding and a photonic design boundary complete the analysis.",
+  "title": "Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy",
+  "description": "This preprint studies the normalized cross-block Gram spectra of balanced cuts in symmetric and Hermitian conference matrices. It proves that cut independence occurs exactly through half-size three, making order six the unique nontrivial symmetric conference case. At order six, balanced sign controls are the exact degree-three Schur-sector maximizers; squared real triangle holonomy parametrizes the complete Hermitian Pareto frontier, characterizes the real switching class through cutwise sector constancy, and yields quantitative stability. A general orientation theorem and a six-mode conference-interferometer design limit are applications of this matrix structure.",
   "creators": [
     {
       "name": "Rudd, Tavis",
@@ -14,13 +14,17 @@
   "publication_type": "preprint",
   "keywords": [
     "conference matrices",
+    "balanced cuts",
+    "spectral rigidity",
+    "Hermitian conference matrices",
+    "triangle holonomy",
     "exchange statistics",
+    "matrix analysis",
+    "algebraic combinatorics",
     "linear optics",
     "fermionic determinants",
     "bosonic permanents",
     "equiangular tight frames",
-    "Clebsch cubic surface",
-    "quantum statistics",
     "photonic interferometry"
   ],
   "notes": "Correspondence: tavis@damnsimple.com"

@@ -1,37 +1,36 @@
-# Exchange landscapes, orientation, and rigidity in the Golden six-mode conference interferometer
+# Balanced Cuts of Conference Matrices: Squared-Spectrum Rigidity and Hermitian Holonomy
+
+**Paper alias:** `conference-cut-spectra`
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21766747-blue.svg)](https://doi.org/10.5281/zenodo.21766747)
 
-[Read the paper (PDF).](golden_quantum_statistics.pdf)
+[Read the paper (PDF).](conference_cut_spectra.pdf)
 
-The paper studies the six-mode interferometer defined by a real symmetric
-conference matrix \(C\) with \(C^2=5I\).  A diagonal control couples its two
-three-dimensional golden eigenspaces.  Singular values classify the unframed
-transfer; oriented ports add the determinant sign as the unique minimal-degree
-relative-orientation invariant, while calibrated frames expose
-matrix-dependent amplitudes such as the permanent.
+This paper studies the complementary cross-block spectra of balanced cuts in
+symmetric and Hermitian conference matrices. Order six is the unique
+nontrivial symmetric conference order for which the normalized squared
+singular spectrum is independent of the cut. In that order, the twenty
+balanced sign vectors are also the unique maximizers of each degree-three
+Schur sector over the full cube.
 
-Order six is the unique nontrivial symmetric conference order with
-cut-independent balanced exchange spectrum.  Its balanced Boolean controls
-jointly maximize every degree-three Schur sector.  Hermitian conference phase
-moves those sectors along an exact Pareto segment, and an averaged holonomy
-defect quantitatively controls distance to the real switching class.  The
-paper closes with the calibrated determinant-sign readout and the precise
-resource boundary between ordinary-photon tests and direct three-fermion
-emulation.
+For Hermitian conference matrices of order six, the conference identities fix
+the first two exchange moments, while squared real triangle holonomy
+parametrizes the complete Pareto frontier of the three degree-three sectors.
+Constancy on balanced cuts characterizes the real switching class, and an
+averaged squared-holonomy defect gives quantitative stability.
 
-This is a theory and design-limit analysis, not a report of a built device.
-It is an unnumbered Golden-lane companion, separate from the five-paper
-Clebsch portfolio and from the operator manuscript's write surface.
+The paper also develops a six-mode conference interferometer as an application.
+This is a mathematical and design-limit analysis, not a report of a built
+device.
 
-The broader Golden operator inventory remains outside this submission package.
-Paper III remains outside this manuscript's write surface. A forward citation
-from Paper III is permitted only after this paper has a stable public preprint
-locator.
+## Reproducing the results
 
-Build with:
+The repository includes the manuscript, verification programs, and compact
+certificates for its computational claims. Run the full check with:
 
-    make check
+```sh
+make check
+```
 
-The venue decision, trust ledger, artifact contents, and publication boundary
-are recorded in `SUBMISSION.md`.
+See `verification/README.md` for the verification map and the scope of each
+check.

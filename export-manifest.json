@@ -2,7 +2,7 @@
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
-  "exporter_blob": "7bc6af6a40123bfa071466d9ed3faeaafb7e8d60",
+  "exporter_blob": "bc16a3f02957af1342e19dfe7fad78e003d8c5dc",
   "files": [
     {
       "bytes": 108,
@@ -13,13 +13,13 @@
       "source_blob": null
     },
     {
-      "bytes": 1342,
+      "bytes": 1488,
       "mode": "100644",
       "path": ".zenodo.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "a7c7c73eb2516aff8d7413e7b881e9d264310f3b1303f4f0714fc66b86977c9a",
-      "source_blob": "e6b15a061154d88c1638d2ea6ce0a2dc7f59353c"
+      "sha256": "bbb44b27ac2cd0e5473b70e3a7496ddf441118b48647310f9680d2b13e6a0e9e",
+      "source_blob": "ea23d65fd70819a52ef0917f217c0f85e51db806"
     },
     {
       "bytes": 470,
@@ -31,39 +31,57 @@
       "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
     },
     {
-      "bytes": 1790,
+      "bytes": 1781,
       "mode": "100644",
       "path": "Makefile",
       "rewrites": [],
       "role": "support",
-      "sha256": "5fcb8b3bac6cf2fba01f22197cb5d073fa64ec4e2ec8cd93d42b0c48ff0aa358",
-      "source_blob": "2c35d84fb434682b06e44d0edf8d3f7634f5eaba"
+      "sha256": "9cb47945d435f2e7170c604fa20c65c412257d28bc124c8a5a0f53565ffd5dcc",
+      "source_blob": "74b164d8425e91d3d6821816ac522798f96720a4"
     },
     {
-      "bytes": 306,
+      "bytes": 303,
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "27303501bbc08d5361d8af3d434175de9464bf48aaa3f37c73ce5092d853185e",
+      "sha256": "517c636fa6ea1895d1d93aad9b9871069870ea949b24297428abfe28225b4e00",
       "source_blob": null
     },
     {
-      "bytes": 1829,
+      "bytes": 1504,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "bf86b0c1b5bbc15db7392e720c7f511da75962db5aa887416471e865fabdc718",
-      "source_blob": "e3e7dc30de8744b8bd1815cb9f451841f325d5af"
+      "sha256": "4fa98236627912ceb00c7af288c41abefd01c49b0481d02862c9d13cd70d70a8",
+      "source_blob": "9a6c3fd3e3e7fac681ad64c0ed76bce4f889f9bc"
     },
     {
-      "bytes": 5730,
+      "bytes": 5718,
       "mode": "100644",
       "path": "SUBMISSION.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "714a42b2e99f98bee71c1beacbbb1fcf527c62408a898566a54d983bd35ff0de",
-      "source_blob": "41d2da34563de1b0adb7f64136ab1bc9ba019878"
+      "sha256": "d3c4904c4c5a6372f5c9ddd0724528e0dac4b027b9734630518a0cf518e97742",
+      "source_blob": "b1622ee3e71588a2fd72d921ec27f56c0266122a"
+    },
+    {
+      "bytes": 146796,
+      "mode": "100644",
+      "path": "conference_cut_spectra.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "f95bd29aa7216630ebd10fdfc900f40c49607dc5dfad6870174ce3d65b9633e1",
+      "source_blob": "9336ddbf8d72cc16f4f432b25368361c04fc613d"
+    },
+    {
+      "bytes": 54334,
+      "mode": "100644",
+      "path": "conference_cut_spectra.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "e9f5a404df0fe668605030841df505282d71fd0ed77306bfe031aa12f5b84f5c",
+      "source_blob": "f6f49846332b71eb746cf971a85fa30c346e0f1b"
     },
     {
       "bytes": 567,
@@ -84,40 +102,22 @@
       "source_blob": "9d2f79dc11c9c405ea4f25266f03dbeede09245d"
     },
     {
-      "bytes": 146417,
-      "mode": "100644",
-      "path": "golden_quantum_statistics.pdf",
-      "rewrites": [],
-      "role": "release-output",
-      "sha256": "ec706743b848d42186499ca70dd8a1dae43b6fc387939682fa583dce4cc53eb0",
-      "source_blob": "b769a951d2c3e6f8d069b7cd6f36743487d00d0f"
-    },
-    {
-      "bytes": 54531,
-      "mode": "100644",
-      "path": "golden_quantum_statistics.tex",
-      "rewrites": [],
-      "role": "manuscript-source",
-      "sha256": "34d86b824a1ad591915f9400a6ffe33f608d23e760c4c5c3b4158b9c2c113c2b",
-      "source_blob": "9a0ede30415a4919eda8929bf669301096111229"
-    },
-    {
-      "bytes": 168,
+      "bytes": 165,
       "mode": "100644",
       "path": "pyproject.toml",
       "rewrites": [],
       "role": "support",
-      "sha256": "d58925c8c32e80d8971af330033b085a31857e9be14ff63b70520657ab116203",
-      "source_blob": "1dadbb1d77f0fc571affa09efebb2610c6ba49a1"
+      "sha256": "5dc14a8e077b5e16c40befe0039ad13096aeaae161bf4fe12d9ccca324a4a759",
+      "source_blob": "33fd59b4a27de94ba850c317560e0e39e3fd046a"
     },
     {
-      "bytes": 1756,
+      "bytes": 1753,
       "mode": "100644",
       "path": "uv.lock",
       "rewrites": [],
       "role": "support",
-      "sha256": "1e477e1b1f12759445102c654ff14b01d32e392ef9f1ccfc4950d4c47818e5e5",
-      "source_blob": "c795609e1ffd27f210a59a478c17c77a4ecd3804"
+      "sha256": "c5e83e0c87502449b5ec6fa77fde427f7f40d69eec1467dd55bbbbe04a95354f",
+      "source_blob": "3efc796a2b3ae5a0b4ab07ffe06fa701ac5ed9c5"
     },
     {
       "bytes": 2927,
@@ -138,13 +138,13 @@
       "source_blob": "1507fbbc16b6a6a4b0876fcf401abd6820ee351b"
     },
     {
-      "bytes": 4892,
+      "bytes": 4874,
       "mode": "100644",
       "path": "verification/check_manuscript_build.py",
       "rewrites": [],
       "role": "verification",
-      "sha256": "1659d840c185aca2924275ec0eebb5454c33bd603769535fe228fdea7728cc4e",
-      "source_blob": "5e209a656ab51ddf29572649f973e14a29b90d1c"
+      "sha256": "be943749107e072af0117d0be1dea58f0a5be94522bc21254461f9f4378addd6",
+      "source_blob": "175a8e2b12b6cc76d550860e6cb64c5b86622106"
     },
     {
       "bytes": 14269,
@@ -228,22 +228,22 @@
       "source_blob": "d8d2dc8513484f27cf3845503a7ca8f31900b85e"
     },
     {
-      "bytes": 10104,
+      "bytes": 10101,
       "mode": "100644",
       "path": "verification/evidence_certificate.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "592c10c67616c26bc55c9a9aa5f0357d679b79e6fe8b62639d579b45d417501a",
-      "source_blob": "6f78a4e76893a03e98b38c636c5f25e82e7620d9"
+      "sha256": "76695b4e205cf6b5286d6dd345fe9dccaed962e4a0c78dd35ea125819ab4931c",
+      "source_blob": "7febc20c2d6c66b8d06e677654fe2a76b73ce500"
     },
     {
-      "bytes": 3047,
+      "bytes": 3041,
       "mode": "100644",
       "path": "verification/evidence_manifest.json",
       "rewrites": [],
       "role": "verification",
-      "sha256": "2e9d7eb4028913e44a8a24fd5c12713f9a7c044ecab4ef440e84ffac36fdc3e2",
-      "source_blob": "56d70190e0332bc9d532eec3e46e653a110eaffc"
+      "sha256": "6fbeda868d1f93ccb593fee03a21a2acdaef4c0f2d88b670d35b0c4992faff70",
+      "source_blob": "5e5b138abfe3ee45d9c3a46a1261e6db46b6692d"
     },
     {
       "bytes": 1499,
@@ -255,27 +255,27 @@
       "source_blob": "d6940a870427fa412f6e8309387f9cf9f6a6a0ea"
     },
     {
-      "bytes": 15375,
+      "bytes": 15363,
       "mode": "100644",
       "path": "verification/verify.py",
       "rewrites": [],
       "role": "verification",
-      "sha256": "8f2b26a4c004301bddd721e1a460313bfc53720c866f3a5add670910e9a05b37",
-      "source_blob": "8f259b4b9aa63f8a5bf85aa7187ff3fb4952a946"
+      "sha256": "fb54ef36bd79dbc2d9b2ba1296a4d6daf008a55e6865724f89e0f921b9dd599b",
+      "source_blob": "652a159da63938b53191e78e246e2532a3f5f285"
     }
   ],
-  "github": "tavisrudd/golden-quantum-statistics",
+  "github": "tavisrudd/conference-cut-spectra",
   "main_sources": [
-    "golden_quantum_statistics.tex"
+    "conference_cut_spectra.tex"
   ],
   "manifest_self_excluded": true,
   "paper_ids": [
-    "golden_quantum_statistics"
+    "conference_cut_spectra"
   ],
-  "paper_registry_sha256": "425708671b56fda38b8dba3daaf10945ad37c8647dabf4dd5041d7b37205497d",
+  "paper_registry_sha256": "0f703cd3ebc2cce20cc63b62429557a98c57e4e77ccec4738e668d4f0066b550",
   "release_output_policy": "immutable-source",
-  "repository": "golden-quantum-statistics",
-  "repository_map_sha256": "59230e8d90cbd3a647c7577061816d50d5f3d2fa9ffa1a21e9d6da3c5251fba9",
+  "repository": "conference-cut-spectra",
+  "repository_map_sha256": "b58ac61c524b0f923124defdf01266eb9de73b50c8df8500e886e53fbfa37dfc",
   "schema_version": 1,
-  "source_commit": "ea0fc6b39dbcdd18143ecc5a906eb9afc7ac42dd"
+  "source_commit": "5e5de82eaff61de4212b517b69faa1f5f5333d03"
 }
