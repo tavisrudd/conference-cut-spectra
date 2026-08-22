@@ -1,6 +1,6 @@
 # Export provenance
 
-- Source snapshot commit: `5e5de82eaff61de4212b517b69faa1f5f5333d03`
+- Source snapshot commit: `0c9eb45929e8571c34199247169a26f2f153a16d`
 - Repository identity: `tavisrudd/conference-cut-spectra`
 - Export method: deterministic, content-addressed source materialization.
 - File hashes and source blob identities are recorded in `export-manifest.json`.
