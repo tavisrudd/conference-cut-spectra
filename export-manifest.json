@@ -2,7 +2,7 @@
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
-  "exporter_blob": "bc16a3f02957af1342e19dfe7fad78e003d8c5dc",
+  "exporter_blob": "e7a28356ed6f4969cfde0ceaf7a0982ab73da12a",
   "files": [
     {
       "bytes": 108,
@@ -44,7 +44,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "9d4148e7ef66c286447f9ecd9ded87aa45cdde7401a20ffcd5c343f0060c0b15",
+      "sha256": "c34d2319675b8f6b60ba1ac069216507566c0c9c5cee707783d0762dcfc78e01",
       "source_blob": null
     },
     {
@@ -55,15 +55,6 @@
       "role": "support",
       "sha256": "4fa98236627912ceb00c7af288c41abefd01c49b0481d02862c9d13cd70d70a8",
       "source_blob": "9a6c3fd3e3e7fac681ad64c0ed76bce4f889f9bc"
-    },
-    {
-      "bytes": 5752,
-      "mode": "100644",
-      "path": "SUBMISSION.md",
-      "rewrites": [],
-      "role": "support",
-      "sha256": "cdacf0aef0d18f3dc1c32f2890eb639cca8a6a7724d64d3c2098207faf2848bb",
-      "source_blob": "dcf86ad0c366593e6df6250ad7fc247387567a4a"
     },
     {
       "bytes": 146649,
@@ -272,10 +263,10 @@
   "paper_ids": [
     "conference_cut_spectra"
   ],
-  "paper_registry_sha256": "0f703cd3ebc2cce20cc63b62429557a98c57e4e77ccec4738e668d4f0066b550",
+  "paper_registry_sha256": "a78ad495a4099048d45a5e168a68300030515136b3ec3571e9a031d88b3232ea",
   "release_output_policy": "immutable-source",
   "repository": "conference-cut-spectra",
-  "repository_map_sha256": "b58ac61c524b0f923124defdf01266eb9de73b50c8df8500e886e53fbfa37dfc",
+  "repository_map_sha256": "d1e7c4d4540ec2e850948c256aac9776888a4221392e3951ffd2cf5252702be0",
   "schema_version": 1,
-  "source_commit": "0c9eb45929e8571c34199247169a26f2f153a16d"
+  "source_commit": "cdfb7b1a576e92003e35fad90e7e714378056664"
 }
