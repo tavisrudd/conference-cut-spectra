@@ -26,6 +26,7 @@
 
 \newcommand{\Sym}{\operatorname{Sym}}
 \newcommand{\per}{\operatorname{per}}
+\input{reader-annotations}
 
 \title{Balanced Cuts of Conference Matrices:\\
 Squared-Spectrum Rigidity and Hermitian Holonomy}
@@ -63,7 +64,7 @@ exactly the determinant sign, and the determinant is, up to scale, the unique
 minimal-degree orientation-covariant polynomial.
 \end{abstract}
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}\ReaderCites{ClebschI,ClebschIII,Scheel,Tichy,Shchesnovich,JabbourCerf,RobbioJabbourCerf,BodmannPaulsen,HoffmanSolazzo,KingHomogeneous,AttasSpectral,ChengUSB,EtTaouiConference,EtTaouiMakhlouf}
 
 Every three-against-three cut of a real symmetric \(6\times6\) conference
 matrix \(C\) has the same normalized squared singular spectrum:
@@ -80,6 +81,7 @@ Orienting the ports also determines the sign of a nonzero determinant;
 ordered phase-calibrated frames expose amplitudes such as the bosonic
 collision-free permanent (Figure~\ref{fig:observable-hierarchy}).
 
+\ReaderFigure{Three boxes joined left to right by arrows showing increasing port structure for a one-particle transfer K from V to W. Unframed ports with gauge O(W) by O(V) preserve only the singular values of K, hence |det K|, the symmetric cube trace h3, and the exterior cube trace e3. Oriented ports with gauge SO(W) by SO(V) add sgn(det K), determining the oriented det K. Phase-calibrated ports with a fixed orthonormal basis preserve the framed matrix K, exposing per K, det K, and other framed amplitudes.}%
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
@@ -158,9 +160,9 @@ linear interferometers is due to
 Jabbour and Cerf~\cite{JabbourCerf}; its extension to partially distinguishable
 particles is due to Robbio, Jabbour, and Cerf~\cite{RobbioJabbourCerf}.
 
-The
-Clebsch source paper already records the determinant-line interpretation and
-the failure of the permanent to descend through port-frame changes
+The companion paper \emph{The Clebsch Cubic: Hitchin's Icosahedral Double Cover
+and Conference-Matrix Rigidity} already records the determinant-line
+interpretation and the failure of the permanent to descend through port-frame changes
 \cite[Section~5]{ClebschIII}.  Triple products as switching invariants and
 ordinary three-uniform ETF compression spectra are established
 \cite{BodmannPaulsen,HoffmanSolazzo,KingHomogeneous}; equal characteristic
@@ -171,7 +173,7 @@ below is also prior~\cite{EtTaouiConference}; a later work states an
 order-six classification~\cite{EtTaouiMakhlouf}.  Our rigidity instead
 concerns the sign-blind squared complementary cross-block spectrum.
 
-\section{The order-six conference transfer}
+\section{The order-six conference transfer}\label{sec:order-six}\ReaderCites{ClebschI,ClebschIII,HowardMillsonSnowdenVakil,FickusMixon,BengtssonZyczkowski}
 
 On the ordered path set \(X=\{0,\ldots,5\}\), take
 \[
@@ -200,10 +202,10 @@ The \(S_6\)-orbit of \(T_0\) has six elements.  For each
 and put \(C_T=P_TC_0P_T^{\mathsf T}\).  We use this convention throughout.
 Transporting the ordered path basis fixes the Hodge and
 determinant-line orientations, including the signs \(\varepsilon_T\) below.
-The Clebsch source theorem proves that this marked family is the
+The companion paper proves that this marked family is the
 conference-operator realization of the six Joubert coordinates
-\cite[Theorem~5.1]{ClebschIII}; Paper~I supplies its upstream
-two-graph provenance~\cite{ClebschI}.
+\cite[Theorem~5.1]{ClebschIII}.  Its two-graph comes from \emph{Reconstructing
+the Clebsch Code from Its Deep-Hole Syndrome Locus}~\cite{ClebschI}.
 
 For one member \(C_T\) of this marked conference family, let
 \(Q_{T,+}\) and \(Q_{T,-}\) be matrices whose columns are ordered orthonormal
@@ -248,7 +250,7 @@ they are not the nine-line informationally complete SIC for a complex qutrit.
 This distinction matters here because the transfer is real and its port
 orientation is part of the calibrated data.
 
-\section{Why the determinant retains orientation}
+\section{Why the determinant retains orientation}\label{sec:orientation}\ReaderCites{ClebschIII}
 
 The source construction identifies the determinant line and gives the basic
 plane-rotation counterexample for the permanent
@@ -362,6 +364,8 @@ map.  A laboratory may freeze ordered phase-referenced port frames and then
 measure additional calibrated amplitudes.
 
 \begin{corollary}[Orientation chambers]
+\label{cor:orientation-chambers}
+\uses{thm:orbit-boundary}%
 On the invertible real transfer space, the two oriented double orbits over a
 fixed singular-value point are exchanged by reversing one port orientation.
 They meet only on the determinantal hypersurface.  Thus \(\det K=0\) is
@@ -369,6 +373,8 @@ exactly the boundary at which the oriented top-exterior label disappears.
 \end{corollary}
 
 \begin{remark}[Complex port gauges]
+\label{rem:complex-port-gauges}
+\uses{thm:orbit-boundary}%
 For complex port frames, \(O(n)\) and \(SO(n)\) are replaced by \(U(n)\) and
 \(SU(n)\).  Singular values again classify the full double orbit.  On the
 invertible locus, the residual label is the phase of the oriented determinant;
@@ -377,7 +383,7 @@ phase reference reduce this determinant-line phase to the sign studied here.
 \end{remark}
 
 
-\section{Real conference exchange spectra}
+\section{Real conference exchange spectra}\label{sec:exchange-spectra}\ReaderCites{JolliffeInclusion,GreavesSuda,IntersectionMatrices,ClebschIII}
 
 The six-mode benchmark is the exceptional endpoint of a general conference
 classification, not the first member of a uniform family.  Let
@@ -416,6 +422,8 @@ Hamilton-cycle products, call \(J\) \emph{aligned} when \(w(J)=3\), and let
 \]
 Hence the purity is cut-independent exactly in the same small orders.
 \end{theorem}
+\ReaderInteractive{cuts}%
+\ReaderCites{JolliffeInclusion}
 
 \begin{proof}
 Put \(Q=C/\sqrt q\) and \(L=[D_Y,Q]\).  The commutator anticommutes with
@@ -441,6 +449,7 @@ from four-sets to \(d\)-sets has full column rank
 \cite[Theorem~1]{JolliffeInclusion}, so the indicator is constant on
 four-sets.
 
+\ReaderScope{scope:ramsey-step}{Four-set dichotomy}%
 Switch \(C\) so that every edge incident with one vertex is positive.  For a
 four-set containing that vertex, if the other three edge signs are \(x,y,z\),
 then \(w=xy+xz+yz\).  If the common value is \(3\), every triangle on the
@@ -448,6 +457,7 @@ other \(2d-1\) vertices is monochromatic; all its edges then have one sign,
 contradicting orthogonality of two conference rows.  If the common value is
 \(-1\), the edge two-colouring has no monochromatic triangle, and
 \(R(3,3)=6\) gives \(2d-1\leq5\), again a contradiction.
+\ReaderScopeEnd
 
 For \(d=1\) the claim is immediate, and for \(d=2\) every two-by-two
 principal sign block squares to \(I\).  For \(d=3\), if \(\tau\) is the
@@ -473,17 +483,20 @@ quantized in steps of \(32/q^2\).  At order ten the aligned sets form a
 Steiner system and force the 126 projective cuts to split into 36 with
 \(\operatorname{tr}(H_Y^2)=145/81\) and 90 with
 \(\operatorname{tr}(H_Y^2)=59/27\).
-Paper~III proves the same general theorem at the conference-operator stage
-\cite[Theorem~5.1]{ClebschIII}; the local proof above keeps this
+The companion paper proves the same general theorem at the conference-operator
+stage \cite[Theorem~5.5]{ClebschIII}; the local proof above keeps this
 observable claim independently assessable.  The aligned design and Johnson
 calculus are classical; here they yield the exchange interpretation and
 rigidity classification.
 
 \begin{remark}[Collective inverse boundary]
+\label{rem:collective-inverse}
+\uses{thm:general-exchange-rigidity}%
+\ReaderCites{ClebschIII}%
 At order \(2d\geq10\), the complete labelled purity landscape recovers every
-aligned four-set by inclusion inversion.  Paper~III proves that this family
-determines the discrete signing up to switching and global negation
-\cite[Theorem~5.2]{ClebschIII}; one calibrated triangle product selects the
+aligned four-set by inclusion inversion.  The companion paper proves that this
+family determines the discrete signing up to switching and global negation
+\cite[Theorem~5.6]{ClebschIII}; one calibrated triangle product selects the
 remaining bit relative to that calibration.  This is a collective inverse
 corollary, not a local optical observable: the mean and variance alone are
 universal, and each individual \(H_Y\) remains orientation-blind.
@@ -518,6 +531,7 @@ In particular, every scalar invariant under the full orthogonal port action
 has the same value on all these balanced blocks and cannot distinguish their
 marked Segre nodes or orientations.
 \end{theorem}
+\uses{thm:general-exchange-rigidity,thm:orbit-boundary}%
 
 \begin{proof}
 Order the coordinates by the negative support and its complement, and write
@@ -560,7 +574,7 @@ then gives the checksum.  The final assertion follows from
 Theorem~\ref{thm:orbit-boundary}.
 \end{proof}
 
-\section{Continuous control and the Hermitian exchange landscape}
+\section{Continuous control and the Hermitian exchange landscape}\label{sec:hermitian-landscape}\ReaderCites{EtTaouiConference,BodmannPaulsen,HoffmanSolazzo}
 
 The balanced Boolean point is not only a discrete benchmark.  It is the exact
 joint optimum of the intrinsic degree-three exchange sectors over the entire
@@ -586,6 +600,7 @@ Equality in any one of the three degree-three Schur bounds
 Thus those controls are the unique joint maximizers of every degree-three
 exchange sector on the cube.
 \end{theorem}
+\uses{thm:exchange-boundary}%
 
 \begin{proof}
 The projector diagonal gives
@@ -632,6 +647,7 @@ Both expressions are nonnegative on their stated intervals.  Equality forces
 balanced Boolean control.
 \end{proof}
 
+\ReaderScope{scope:hermitian-triple}{Hermitian triangle holonomy}%
 We next vary the conference phase.  Let \(C=C^*\) be an arbitrary Hermitian
 conference matrix of order six, so \(C_{ii}=0\), \(|C_{ij}|=1\), and
 \(C^2=5I\).  For a balanced triple \(T=\{i,j,k\}\), write
@@ -685,6 +701,9 @@ It is realized by balanced Boolean controls with \(t=r_T^2\).  Its
 \(t=0\) endpoint maximizes the symmetric and exterior sectors, while
 \(t=1\) maximizes the mixed sector.
 \end{theorem}
+\ReaderInteractive{holonomy}%
+\ReaderCites{EtTaouiConference}%
+\uses{thm:continuous-control}%
 
 \begin{proof}
 The triangle block has characteristic polynomial
@@ -757,6 +776,7 @@ then
 \end{equation}
 The constants and threshold are not claimed to be sharp.
 \end{theorem}
+\uses{thm:hermitian-landscape}%
 
 \begin{proof}
 The proof first turns sector constancy into constant absolute triangle
@@ -770,7 +790,7 @@ squared singular spectrum and hence the same \(r_T^2\).
 By \eqref{eq:holonomy-exchange}, any one-sector constancy is equivalent to
 \(|r_T|=\rho\) for every triangle.  Dephase one row and column to ones and
 write the remaining five-by-five block as \(S\).  Root triangles force every
-off-diagonal entry to have real part \(\pm\rho\).  If \(0<\rho<1\), write
+off-diagonal entry to have real part \(\pm\rho\).  \ReaderScopeEnd\ReaderScope{scope:pentagon-proof}{Pentagon parity and Pfaffian proof}If \(0<\rho<1\), write
 \[
  S=\rho A+i\sqrt{1-\rho^2}\,B,
 \]
@@ -790,7 +810,9 @@ six-by-six skew matrix \(\widetilde B\) with
 because an even integral skew determinant is an integral Pfaffian square.
 Thus \(\rho=1\), the real class.  The converse is immediate.  Averaging
 \eqref{eq:holonomy-exchange} gives the three defect identities.
+\ReaderScopeEnd
 
+\ReaderScope{scope:stability-proof}{Metric stability proof}%
 For stability, align \(C\) with any real-orbit representative \(R\).  If
 \(z_T\) and \(w_T\in\{\pm1\}\) are their triangle products, then
 \[
@@ -824,9 +846,10 @@ entry is five.  Under \eqref{eq:stability-threshold},
 \(x<\sqrt7-\sqrt5\), so the displayed norm is less than two; parity forces
 \(R^2=5I\).  This rounded \(R\) is therefore an exact real conference
 matrix and proves \eqref{eq:stability-upper}.
+\ReaderScopeEnd
 \end{proof}
 
-\section{Balanced controls and calibrated readout}
+\section{Balanced controls and calibrated readout}\label{sec:balanced-readout}\ReaderCites{JabbourCerf,ClebschIII}
 
 With fixed physical port axes, a permanent is an ordinary transition amplitude,
 accessible only through a phase-sensitive multiphoton protocol; photon
@@ -883,7 +906,12 @@ access to the amplitudes distinguishes all twenty oriented masks; squaring
 pairs antipodal controls and loses the overall orientation.
 
 Across the ten projective balanced cuts, the six determinant sign words have
-pairwise Hamming distance six.  Three selected signs identify a marked
+pairwise Hamming distance six.  Indeed, the six amplitudes \(Z_T\) have equal
+absolute value at a balanced cut and sum to zero by \eqref{eq:segre-nulls}, so
+three are positive and three negative.  Each cut separates nine pairs of
+protocols, and the ten cuts give ninety separations.  Path permutations permute
+the amplitudes up to a common sign \cite[Section~5]{ClebschIII} and act transitively on the fifteen pairs,
+so each pair is separated by six cuts.  Three selected signs identify a marked
 protocol once conference-family membership is already known.  Five signs and magnitudes
 jointly test membership and identify the protocol.  Measuring all ten signs
 supports soft matched-filter decoding; hard nearest-word decoding corrects
@@ -902,14 +930,16 @@ classifies the protocol.  These are fixed schedules for the transported
 marking above, not protocol-dependent choices.
 
 Order the protocols by the one-line forms of their chosen path permutations.
-In the common calibrated orientation, the three-cut decoder is
+The signs below are those of \(\varepsilon_T\det K_T(x)\) with \(x_i=-1\) on the
+listed cut.  Here \(\varepsilon_T\) is the sign of the permutation \(\pi_T\), so
+\(T_0\) keeps the orientation of its frames.  The three-cut decoder is
 \begin{center}
 \small
 \begin{tabular}{c@{\quad}cccccc}
 \toprule
 protocol & \(T_0\)&\(T_1\)&\(T_2\)&\(T_3\)&\(T_4\)&\(T_5\)\\
 \(P_T\) &012345&012354&012435&012453&012534&012543\\
-signs &\(-{-}-\)&\(-{-}+\)&\(-{+}+\)&\(+{-}-\)&\(+{+}-\)&\(+{+}+\)\\
+signs &\(-{-}+\)&\(+{+}-\)&\(+{-}+\)&\(-{+}-\)&\(-{+}+\)&\(+{-}-\)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -921,7 +951,7 @@ The universal complementarity identities for determinants and permanents of
 Jabbour and Cerf~\cite{JabbourCerf} provide a useful calibrated consistency
 check.  They do not distinguish the conference family by themselves.
 
-\section{Photonic design limit}
+\section{Photonic design limit}\label{sec:photonic-limit}\ReaderCites{RahimiKeshari,Somhorst,Matthews,Goyal,PiccoliniSinglet,Hu}
 
 Figure~\ref{fig:photonic-gate} separates three experiments that use the same
 one-particle transfer but answer different questions.  Coherent light recovers
@@ -931,6 +961,7 @@ three-fermion emulation instead requires three identical copies of the
 transfer and an antisymmetric three-qutrit resource.  The first two form a
 feasible precursor; the third is conditional on the additional source.
 
+\ReaderFigure{Photonic circuit and readout diagram. The top line chains selected input ports 0, 1, 2 through a 15-Givens mesh OT, a diagonal phase and filter stage Dx, and the transpose 15-Givens mesh OT transpose to postselected output ports 3, 4, 5, implementing the transfer block KT. Below, three parallel measurement columns compare a coherent field probe yielding transfer tomography (det KT hat, r1, r3, feasible), ordinary photons yielding collision-free PB or h3/10 (feasible), and a dashed antisymmetric three-qutrit source feeding three identical copies for direct PF (source-dependent).}%
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
@@ -1014,6 +1045,7 @@ move the amplitudes off the common conference carrier.  Passing both nulls is
 necessary but not sufficient; the controlled exchange spectra and calibrated
 probabilities provide the subsequent tests.
 
+\ReaderScope{scope:perturbation}{Determinant perturbation bound}%
 For two contraction blocks \(K\) and \(K+E\),
 \begin{equation}
 \label{eq:determinant-stability}
@@ -1022,12 +1054,11 @@ For two contraction blocks \(K\) and \(K+E\),
 Indeed, integrate the derivative along \(K+tE\): the trace norm of its
 adjugate is at most three because its singular values are pairwise products of
 contraction singular values.
-\newpage
 At a balanced real control the determinant sign
 is therefore certified by
 \[
  \lVert E\rVert_2<\frac{4}{15\sqrt5}.
-\]
+\]\ReaderScopeEnd
 The supplemental package retains the exact decoder, compilation, accepted-
 trial formulas, and source-quality gates.  They are conditional design
 calculations rather than theorem inputs or claims of experimental performance.
@@ -1038,9 +1069,8 @@ The emulator of Matthews et al.~\cite{Matthews} sends an entangled resource
 through identical copies of a one-particle process.  Direct three-fermion
 emulation here requires the totally antisymmetric state of three photonic
 qutrits.  Goyal et al.~\cite{Goyal} and Piccolini et
-al.~\cite{PiccoliniSinglet} give preparation proposals.  No preparation and
-characterization experiment was located in the bounded audit, so the source
-remains an external dependency rather than a component claimed here.  A
+al.~\cite{PiccoliniSinglet} give preparation proposals.  The source is an
+external dependency and not a component claimed here.  A
 demonstrated three-qutrit GHZ state~\cite{Hu} has different exchange symmetry.
 
 The value \(P_F=\det H\) assumes normalized antisymmetric input and output
@@ -1052,7 +1082,7 @@ requirements.  The supplement records conservative mixture- and
 fidelity-based quality gates; without a characterized noise model they are
 worst-case design bounds, not performance predictions.
 
-\section{Discussion}
+\section{Discussion}\label{sec:discussion}
 
 The order-six conference transfer separates three levels of information.  Singular values
 determine every intrinsic exchange scalar; orienting the determinant lines
@@ -1095,8 +1125,8 @@ record.
 Human proofs cover the orbit theorem, continuous-control reduction, Hermitian
 holonomy formulas, exact Pareto edge, squared-spectrum rigidity, averaged
 defect, local metric stability, Boolean rank boundary, and decoder radius.
-Classical citations supply the higher-order design statistics; Paper~III
-supplies labelled reconstruction.  The local certificate independently checks
+Classical citations supply the higher-order design statistics; the
+companion paper \cite{ClebschIII} supplies labelled reconstruction.  The local certificate independently checks
 the Boolean endpoint profiles, exchange identities, calibrated permanent
 values, six sign words, full-precision netlist, and fifteen-cell compilation.
 Three atomic source bundles provide exact generators and independent replays;
@@ -1126,13 +1156,13 @@ AI-assisted material, and assumes responsibility for all content.
 \bibitem{ClebschI}
 T.~Rudd,
 \emph{Reconstructing the Clebsch Code from Its Deep-Hole Syndrome Locus},
-\emph{Clebsch: Rigidity from Sparse Shadows} I, preprint (2026).
+preprint (2026), doi:10.5281/zenodo.21652792.
 
 \bibitem{ClebschIII}
 T.~Rudd,
-\emph{Hitchin's Icosahedral Incidence Double Cover and Operator Realizations
-of the Clebsch Cubic},
-\emph{Clebsch: Rigidity from Sparse Shadows} III, preprint (2026).
+\emph{The Clebsch Cubic: Hitchin's Icosahedral Double Cover and
+Conference-Matrix Rigidity},
+preprint (2026), doi:10.5281/zenodo.21682515.
 
 \bibitem{Scheel}
 S.~Scheel,

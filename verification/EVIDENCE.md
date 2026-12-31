@@ -41,13 +41,16 @@ Files: `evidence/six_mode_demonstrator.py`,
 `evidence/six_mode_demonstrator.json`, and
 `evidence/six_mode_demonstrator_replay.py`.
 
-The generator checks the chiral filter and its conditional probabilities, all
-six ten-sign decoder words, the three- and five-cut schedules, the fifteen-cell
-Givens compilation, and the exact trial and fidelity formulas. The certificate
+The generator checks the chiral filter and its conditional probabilities, the
+ten determinant signs of each marked protocol, the three- and five-cut
+schedules, the fifteen-cell Givens compilation, and the exact trial and
+fidelity formulas. `verify.py` compares the printed three-cut table with these
+signs. The certificate
 stores both the full-precision angles and the values printed to six decimal
 places. `verify.py` reconstructs the optical matrix from each representation
 and checks their errors separately. The replay independently checks the
-charge, probability, decoder, and resource-count identities. It does not
+charge, probability, and resource-count identities. It derives the decoder signs
+again from the action of path permutations on totals and cuts. It does not
 certify component availability or experimental performance.
 
 ## Commands

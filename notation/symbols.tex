@@ -1,0 +1,955 @@
+% Scoped notation definitions for Balanced Cuts of Conference Matrices.
+
+% --- Abstract (paper-start) ---
+\ReaderSymbol{paper-start}{C}
+  {Conference matrix}{Matrix}
+  {A symmetric conference matrix of order $2d$ with zero diagonal, $\pm 1$ off-diagonal entries, and $C^2=qI$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{paper-start}{d}
+  {Half-order}{Positive integer}
+  {Half the order of a $2d\times 2d$ conference matrix; each balanced cut splits the indices into two halves of size $d$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{paper-start}{q}
+  {Conference degree}{Odd integer $2d-1$}
+  {The constant $q=2d-1$ satisfying $C^2=qI$ for a conference matrix of order $2d$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{paper-start}{Y}
+  {Balanced half}{Subset of size $d$}
+  {A subset of $d$ indices specifying a balanced cut of the $2d$ rows and columns of $C$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{paper-start}{Y^c}
+  {Complementary half}{Subset of size $d$}
+  {The complement of the balanced half $Y$ inside the index set of size $2d$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{paper-start}{R}
+  {Cross block}{Matrix $C[Y,Y^c]$}
+  {The $d\times d$ off-diagonal submatrix of $C$ coupling the half $Y$ to its complement $Y^c$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderAlias{paper-start}{R}{R^{\mathsf T}}
+
+% --- Section 1: Introduction ---
+\ReaderUse{sec:intro}{paper-start}{C}
+\ReaderAlias{sec:intro}{C}{C^2}
+\ReaderUse{sec:intro}{paper-start}{Y}
+\ReaderUse{sec:intro}{paper-start}{Y^c}
+\ReaderUse{sec:intro}{paper-start}{R}
+\ReaderSymbol{sec:intro}{I}
+  {Identity matrix}{Matrix}
+  {The identity matrix of the ambient dimension.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{K}
+  {One-particle transfer block}{Linear map $V\to W$}
+  {The $d\times d$ (or $3\times 3$) cross-eigenspace transfer matrix induced by diagonal path control.}
+  {}
+  {sec:orientation}
+\ReaderSymbol{sec:intro}{V}
+  {Input port space}{Euclidean space}
+  {The input eigenspace (or real Euclidean space) serving as the domain of the transfer $K:V\to W$.}
+  {}
+  {thm:orbit-boundary}
+\ReaderSymbol{sec:intro}{W}
+  {Output port space}{Euclidean space}
+  {The output eigenspace (or real Euclidean space) serving as the codomain of the transfer $K:V\to W$.}
+  {}
+  {thm:orbit-boundary}
+
+% --- Section 2: The order-six conference transfer ---
+\ReaderUse{sec:order-six}{sec:intro}{I}
+\ReaderSymbol{sec:order-six}{X}
+  {Ordered path set}{Six-element set}
+  {The ordered set $\{0,\ldots,5\}$ labelling the six paths of the conference interferometer.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{C_0}
+  {Base conference matrix}{Symmetric $6\times 6$ matrix}
+  {The explicit zero-diagonal $\pm 1$ symmetric conference matrix of order six satisfying $C_0^2=5I$.}
+  {}
+  {sec:order-six}
+\ReaderAlias{sec:order-six}{C_0}{C_0^2}
+\ReaderSymbol{sec:order-six}{\mathcal T}
+  {Synthematic totals}{Six-element set}
+  {The six labelled one-factorizations of the complete graph $K_X$ on six vertices.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{K_X}
+  {Complete graph on six paths}{Graph}
+  {The complete graph with vertex set $X=\{0,\ldots,5\}$ whose one-factorizations form $\mathcal T$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{T_0}
+  {Base synthematic total}{One-factorization}
+  {The reference one-factorization of $K_X$ whose $S_6$-orbit has six elements.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{T}
+  {Synthematic total}{Protocol label in $\mathcal T$}
+  {One of the six synthematic totals indexing the coherently marked order-six conference matrices $C_T$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{S_6}
+  {Symmetric group on six paths}{Group}
+  {The permutation group of $X=\{0,\ldots,5\}$, acting transitively on the six synthematic totals.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{\pi_T}
+  {Transport permutation}{Element of $S_6$}
+  {The lexicographically first permutation in $S_6$ carrying the base total $T_0$ to $T$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{P_T}
+  {Transport permutation matrix}{$6\times 6$ permutation matrix}
+  {The permutation matrix of $\pi_T$, used to transport $C_0$ and its eigenframes to protocol $T$.}
+  {}
+  {sec:order-six}
+\ReaderAlias{sec:order-six}{P_T}{P_T^{\mathsf T}}
+\ReaderSymbol{sec:order-six}{C_T}
+  {Marked conference matrix}{Symmetric $6\times 6$ matrix}
+  {The transported conference matrix $C_T=P_TC_0P_T^{\mathsf T}$ attached to protocol $T\in\mathcal T$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{Q_{T,+}}
+  {Positive eigenframe}{$6\times 3$ isometry}
+  {Matrix whose columns form the ordered orthonormal frame for the $+\sqrt 5$-eigenspace of $C_T$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{Q_{T,-}}
+  {Negative eigenframe}{$6\times 3$ isometry}
+  {Matrix whose columns form the ordered orthonormal frame for the $-\sqrt 5$-eigenspace of $C_T$.}
+  {}
+  {sec:order-six}
+\ReaderAlias{sec:order-six}{Q_{T,-}}{Q_{T,-}^{\mathsf T}}
+\ReaderSymbol{sec:order-six}{P_\pm}
+  {Spectral projectors}{$6\times 6$ projectors}
+  {The orthogonal projections $(I\pm C_0/\sqrt 5)/2$ onto the $\pm\sqrt 5$-eigenspaces of $C_0$.}
+  {}
+  {sec:order-six}
+\ReaderAlias{sec:order-six}{P_\pm}{P_{\pm}}
+\ReaderSymbol{sec:order-six}{e_0}
+  {First standard basis vector}{Vector in $\mathbb R^6$}
+  {First standard coordinate vector on the path set $X$, projected and Gram--Schmidt orthogonalized to build $Q_{T,\pm}$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{e_1}
+  {Second standard basis vector}{Vector in $\mathbb R^6$}
+  {Second standard coordinate vector on the path set $X$, used in the Gram--Schmidt pivot frame.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{e_2}
+  {Third standard basis vector}{Vector in $\mathbb R^6$}
+  {Third standard coordinate vector on the path set $X$, used in the Gram--Schmidt pivot frame.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{x}
+  {Diagonal path control}{Vector in $\mathbb R^6$}
+  {The vector $(x_0,\ldots,x_5)$ of path amplitudes or signs; $|x_i|=1$ gives an orthogonal transfer and $|x_i|<1$ a filter.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{x_i}
+  {Path control coordinate}{Scalar}
+  {The $i$-th entry of the diagonal path control vector $x=(x_0,\ldots,x_5)$.}
+  {}
+  {sec:order-six}
+\ReaderAlias{sec:order-six}{x_i}{x_0}
+\ReaderAlias{sec:order-six}{x_i}{x_5}
+\ReaderSymbol{sec:order-six}{D_x}
+  {Diagonal control operator}{$6\times 6$ diagonal matrix}
+  {The diagonal matrix $\operatorname{diag}(x_0,\ldots,x_5)$ applying the path control $x$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{K_T}
+  {Protocol transfer block}{$3\times 3$ matrix}
+  {The off-diagonal eigenspace transfer block $K_T(x)=Q_{T,-}^{\mathsf T}D_xQ_{T,+}$ for protocol $T$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{U_T}
+  {Six-mode conference transfer}{$6\times 6$ matrix}
+  {The full six-mode transfer $[Q_{T,+}\ Q_{T,-}]^{\mathsf T}D_x[Q_{T,+}\ Q_{T,-}]$ in the eigenport basis.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{Z_T}
+  {Joubert determinant amplitude}{Scalar}
+  {The oriented amplitude $Z_T(x)=\varepsilon_T 10\sqrt 5\det K_T(x)$ satisfying the Segre null equations $\sum_T Z_T=0$ and $\sum_T Z_T^3=0$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{\varepsilon_T}
+  {Orientation sign}{Element of $\{\pm 1\}$}
+  {The coherent sign fixed by the transported Hodge and determinant-line orientations of protocol $T$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{i}
+  {Path index}{Integer in $\{0,\ldots,5\}$}
+  {Index running over the six paths of $X$.}
+  {}
+  {sec:order-six}
+\ReaderSymbol{sec:order-six}{j}
+  {Second path index}{Integer in $\{0,\ldots,5\}$}
+  {Secondary index pairing with $i$ to form edges $ij=\{i,j\}$ of $K_X$.}
+  {}
+  {sec:order-six}
+
+% --- Section 3: Why the determinant retains orientation ---
+\ReaderSymbol{sec:orientation}{K}
+  {Linear map between port spaces}{Linear map $V\to W$}
+  {Any linear map between the Euclidean spaces $V$ and $W$, which have the same dimension. Its matrix depends on the orthonormal frames chosen in $V$ and $W$.}
+  {}
+  {thm:orbit-boundary}
+\ReaderAlias{sec:orientation}{K}{K^\dagger}
+\ReaderUse{sec:orientation}{sec:intro}{V}
+\ReaderUse{sec:orientation}{sec:intro}{W}
+\ReaderSymbol{sec:orientation}{H}
+  {Transfer Gram matrix}{Positive semidefinite matrix $K^\dagger K$}
+  {The Hermitian (or real symmetric) Gram matrix $H=K^\dagger K$ whose eigenvalues are the squared singular values of $K$.}
+  {}
+  {sec:orientation}
+\ReaderAlias{sec:orientation}{H}{H^j}
+\ReaderSymbol{sec:orientation}{p_j}
+  {Power-sum invariant}{Symmetric function $\operatorname{tr}(H^j)$}
+  {The $j$-th power sum of the eigenvalues of $H=K^\dagger K$.}
+  {}
+  {sec:orientation}
+\ReaderSymbol{sec:orientation}{e_j}
+  {Elementary symmetric invariant}{Symmetric function of $H$}
+  {The $j$-th elementary symmetric polynomial in the eigenvalues of $H$; in degree three, $e_3=\det H$.}
+  {}
+  {sec:orientation}
+\ReaderSymbol{sec:orientation}{h_j}
+  {Complete homogeneous invariant}{Symmetric function of $H$}
+  {The $j$-th complete homogeneous symmetric polynomial in the eigenvalues of $H$; in degree three, $h_3=\operatorname{tr}(\operatorname{Sym}^3 H)$.}
+  {}
+  {sec:orientation}
+\ReaderSymbol{sec:orientation}{s_\lambda}
+  {Schur function}{Symmetric function of $H$}
+  {The Schur polynomial indexed by a partition $\lambda$, giving the trace of $H$ on the corresponding Schur functor.}
+  {}
+  {sec:orientation}
+\ReaderSymbol{sec:orientation}{B_{\mathrm{sym}}}
+  {Bosonic symmetric-cube aggregate}{Scalar $h_3(H)$}
+  {The sum $\operatorname{tr}(\operatorname{Sym}^3 H)=h_3(H)$ over all ten normalized three-boson input occupations.}
+  {}
+  {sec:orientation}
+\ReaderSymbol{sec:orientation}{F_{\mathrm{ext}}}
+  {Filled-fermion probability}{Scalar $e_3(H)=\det H$}
+  {The top-exterior probability $\operatorname{tr}(\bigwedge^3 H)=e_3(H)=|\det K|^2$.}
+  {}
+  {sec:orientation}
+\ReaderSymbol{sec:orientation}{h_3}
+  {Degree-three complete symmetric invariant}{Scalar $h_3(H)$}
+  {Trace of $\operatorname{Sym}^3 H$, equal to the intrinsic bosonic aggregate $B_{\mathrm{sym}}$.}
+  {}
+  {sec:orientation}
+\ReaderSymbol{sec:orientation}{e_3}
+  {Degree-three elementary symmetric invariant}{Scalar $e_3(H)$}
+  {Trace of $\bigwedge^3 H$, equal to $\det H=|\det K|^2=F_{\mathrm{ext}}$.}
+  {}
+  {sec:orientation}
+\ReaderSymbol{sec:orientation}{n}
+  {Port dimension}{Integer $n\ge 2$}
+  {Common dimension of the real Euclidean port spaces $V$ and $W$ in the left--right orbit theorem.}
+  {}
+  {thm:orbit-boundary}
+\ReaderSymbol{sec:orientation}{R_\pm}
+  {Port-frame changes}{Orthogonal matrices in $O(n)$}
+  {Left and right orthogonal matrices $R_-,R_+\in O(n)$ acting on $K$ by $K\mapsto R_-^{\mathsf T}KR_+$.}
+  {}
+  {thm:orbit-boundary}
+\ReaderSymbol{sec:orientation}{R_+}
+  {Input-port frame change}{Matrix in $O(n)$}
+  {Orthogonal change of ordered orthonormal frame on the input port space $V$.}
+  {}
+  {thm:orbit-boundary}
+\ReaderSymbol{sec:orientation}{R_-}
+  {Output-port frame change}{Matrix in $O(n)$}
+  {Orthogonal change of ordered orthonormal frame on the output port space $W$.}
+  {}
+  {thm:orbit-boundary}
+\ReaderAlias{sec:orientation}{R_-}{R_-^{\mathsf T}}
+\ReaderSymbol{sec:orientation}{O}
+  {Orthogonal group}{Lie group $O(n)$}
+  {Full group of orthogonal frame changes on an unframed real Euclidean port space.}
+  {}
+  {thm:orbit-boundary}
+\ReaderSymbol{sec:orientation}{S}
+  {Special prefix}{Group prefix in $SO,SU$}
+  {Prefix denoting orientation-preserving (determinant-one) subgroups $SO(n)$ and $SU(n)$.}
+  {}
+  {thm:orbit-boundary}
+\ReaderSymbol{sec:orientation}{U}
+  {Unitary group}{Lie group $U(n)$}
+  {Full group of unitary frame changes on a complex port space.}
+  {}
+  {rem:complex-port-gauges}
+\ReaderSymbol{sec:orientation}{R_\theta}
+  {Plane rotation}{$2\times 2$ rotation matrix}
+  {Rotation by angle $\theta$ in a two-dimensional coordinate plane, used to vary $\operatorname{per}$ along a single $SO$-orbit.}
+  {}
+  {thm:orbit-boundary}
+\ReaderSymbol{sec:orientation}{\theta}
+  {Rotation angle}{Real parameter}
+  {Angle parameter of the plane rotation $R_\theta$ showing $\operatorname{per}(R_\theta\oplus I_{n-2})=\cos(2\theta)$.}
+  {}
+  {thm:orbit-boundary}
+\ReaderSymbol{sec:orientation}{I_{n-2}}
+  {Complement identity}{$(n-2)\times(n-2)$ identity}
+  {Identity block complementary to the plane rotation $R_\theta$ in $R_\theta\oplus I_{n-2}$.}
+  {}
+  {thm:orbit-boundary}
+\ReaderSymbol{sec:orientation}{F}
+  {Relative invariant polynomial}{Degree-$n$ polynomial}
+  {A polynomial in the entries of $K$ transforming by $F(R_-^{\mathsf T}KR_+)=\det(R_-)\det(R_+)F(K)$.}
+  {}
+  {prop:unique-orientation-carrier}
+
+% --- Section 4: Real conference exchange spectra ---
+\ReaderUse{sec:exchange-spectra}{paper-start}{C}
+\ReaderAlias{sec:exchange-spectra}{C}{C^{\mathsf T}}
+\ReaderAlias{sec:exchange-spectra}{C}{C^2}
+\ReaderUse{sec:exchange-spectra}{paper-start}{d}
+\ReaderUse{sec:exchange-spectra}{paper-start}{q}
+\ReaderAlias{sec:exchange-spectra}{q}{q^2}
+\ReaderUse{sec:exchange-spectra}{paper-start}{Y}
+\ReaderUse{sec:exchange-spectra}{paper-start}{R}
+\ReaderUse{sec:exchange-spectra}{sec:intro}{I}
+\ReaderUse{sec:exchange-spectra}{sec:intro}{V}
+\ReaderAlias{sec:exchange-spectra}{V}{V^{\otimes3}}
+\ReaderUse{sec:exchange-spectra}{sec:order-six}{C_T}
+\ReaderUse{sec:exchange-spectra}{sec:order-six}{K_T}
+\ReaderUse{sec:exchange-spectra}{sec:order-six}{x}
+\ReaderUse{sec:exchange-spectra}{sec:orientation}{H}
+\ReaderUse{sec:exchange-spectra}{sec:orientation}{B_{\mathrm{sym}}}
+\ReaderUse{sec:exchange-spectra}{sec:orientation}{F_{\mathrm{ext}}}
+\ReaderUse{sec:exchange-spectra}{sec:orientation}{h_3}
+\ReaderUse{sec:exchange-spectra}{sec:orientation}{e_3}
+\ReaderSymbol{sec:exchange-spectra}{P_\pm}
+  {Conference spectral projectors}{$2d\times 2d$ projectors}
+  {The orthogonal projections $(I\pm C/\sqrt q)/2$ onto the $\pm\sqrt q$-eigenspaces of a symmetric conference matrix $C$ of order $2d$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{A}
+  {Principal cut block}{$d\times d$ symmetric matrix}
+  {The principal submatrix $C[Y,Y]$ of the symmetric conference matrix $C$ on the half $Y$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{A}{A^2}
+\ReaderAlias{sec:exchange-spectra}{A}{A^4}
+\ReaderSymbol{sec:exchange-spectra}{E}
+  {Complementary principal block}{$d\times d$ symmetric matrix}
+  {The principal submatrix $C[Y^c,Y^c]$ of $C$ on the complementary half $Y^c$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{H_Y}
+  {Balanced cut Gram matrix}{$d\times d$ positive semidefinite matrix}
+  {The exchange Gram matrix $H_Y=Q_+^{\mathsf T}D_YP_-D_YQ_+$ associated with a balanced half $Y$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{H_Y}{H_Y^2}
+\ReaderAlias{sec:exchange-spectra}{H_Y}{H_{Y^c}}
+\ReaderSymbol{sec:exchange-spectra}{Q_+}
+  {Positive eigenspace isometry}{$2d\times d$ isometry}
+  {An isometry onto the $+\sqrt q$-eigenspace $\operatorname{im}P_+$ of $C$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{Q_+}{Q_+^{\mathsf T}}
+\ReaderSymbol{sec:exchange-spectra}{P_+}
+  {Positive spectral projector}{$2d\times 2d$ projector}
+  {The orthogonal projection $(I+C/\sqrt q)/2$ onto the $+\sqrt q$-eigenspace of $C$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{P_-}
+  {Negative spectral projector}{$2d\times 2d$ projector}
+  {The orthogonal projection $(I-C/\sqrt q)/2$ onto the $-\sqrt q$-eigenspace of $C$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{D_Y}
+  {Cut sign involution}{$2d\times 2d$ diagonal matrix}
+  {Diagonal $\pm 1$ matrix equal to $+1$ on $Y$ and $-1$ on $Y^c$.}
+  {}
+  {sec:exchange-spectra}
+\ReaderAlias{sec:exchange-spectra}{D_Y}{D_{Y^c}}
+\ReaderSymbol{sec:exchange-spectra}{\alpha_i}
+  {Principal-block eigenvalue}{Real scalar}
+  {An eigenvalue of the principal cut block $A=C[Y]$, giving exchange eigenvalue $1-\alpha_i^2/q$.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderAlias{sec:exchange-spectra}{\alpha_i}{\alpha_i^2}
+\ReaderSymbol{sec:exchange-spectra}{i}
+  {Eigenvalue index}{Integer in $\{1,\ldots,d\}$}
+  {Index labelling the $d$ eigenvalues $\alpha_i$ of $A$.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderSymbol{sec:exchange-spectra}{J}
+  {Four-vertex subset}{Subset of size $4$}
+  {A four-element subset of the $2d$ vertices on which the signed Hamilton-cycle sum $w(J)$ is evaluated.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderSymbol{sec:exchange-spectra}{w}
+  {Four-set Hamilton weight}{Function on $4$-sets}
+  {Sum of the three signed Hamilton-cycle products on a four-set $J$, taking values $3$ (aligned) or $-1$.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderSymbol{sec:exchange-spectra}{c_Y}
+  {Aligned four-set count}{Nonnegative integer}
+  {Number of aligned four-sets ($w(J)=3$) contained in the balanced half $Y$.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderSymbol{sec:exchange-spectra}{F_d}
+  {Purity baseline constant}{Integer function of $d$}
+  {The cut-independent baseline $dq^2-2qd(d-1)+d(d-1)+12\binom d3-8\binom d4$ in $\operatorname{tr}(H_Y^2)=(F_d+32c_Y)/q^2$.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderSymbol{sec:exchange-spectra}{Q}
+  {Normalized conference involution}{$2d\times 2d$ matrix $C/\sqrt q$}
+  {The involutive matrix $Q=C/\sqrt q$ satisfying $Q^2=I$.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderSymbol{sec:exchange-spectra}{L}
+  {Cut commutator}{$2d\times 2d$ skew matrix}
+  {The commutator $L=[D_Y,Q]$, which anticommutes with $Q$ and satisfies $L^*L=4H_Y$ on $\operatorname{im}P_+$.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderAlias{sec:exchange-spectra}{L}{L^*}
+\ReaderSymbol{sec:exchange-spectra}{v}
+  {Positive eigenvector}{Vector in $\operatorname{im}P_+$}
+  {A vector in the $+\sqrt q$-eigenspace of $C$, satisfying $Lv=2P_-D_Yv$.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderSymbol{sec:exchange-spectra}{\tau}
+  {Triangle sign product}{Element of $\{\pm 1\}$}
+  {Product of the three off-diagonal signs of a $3\times 3$ principal block $A$, giving $A^2=2I+\tau A$.}
+  {}
+  {thm:general-exchange-rigidity}
+\ReaderSymbol{sec:exchange-spectra}{\rho}
+  {Aligned four-set density}{Rational $(d-3)/(2(2d-3))$}
+  {Fraction of four-sets in a symmetric conference matrix of order $2d$ that are aligned.}
+  {}
+  {sec:exchange-spectra}
+\ReaderSymbol{sec:exchange-spectra}{S_{(2,1)}}
+  {Mixed Schur functor}{Representation functor}
+  {The hook-partition $(2,1)$ Schur functor appearing with multiplicity two in $V^{\otimes 3}$.}
+  {}
+  {thm:exchange-boundary}
+\ReaderSymbol{sec:exchange-spectra}{s_{(2,1)}}
+  {Mixed degree-three Schur sector}{Scalar $(p_1^3-p_3)/3$}
+  {Trace $\operatorname{tr}(S_{(2,1)}(H))$ of the Gram matrix on the mixed degree-three exchange sector.}
+  {}
+  {thm:exchange-boundary}
+\ReaderSymbol{sec:exchange-spectra}{t}
+  {Characteristic-polynomial variable}{Indeterminate}
+  {Spectral variable in $\det(tI-A)=t^3-3t-2\tau$.}
+  {}
+  {thm:exchange-boundary}
+\ReaderSymbol{sec:exchange-spectra}{\lambda}
+  {Eigenvalue variable}{Indeterminate}
+  {Spectral variable in the characteristic polynomial $\det(\lambda I-H)=(\lambda-1/5)(\lambda-4/5)^2$.}
+  {}
+  {thm:exchange-boundary}
+\ReaderAlias{sec:exchange-spectra}{\lambda}{\lambda^2}
+\ReaderAlias{sec:exchange-spectra}{\lambda}{\lambda^3}
+\ReaderSymbol{sec:exchange-spectra}{p_1}
+  {First exchange moment}{Scalar $\operatorname{tr}(H)$}
+  {Sum of the eigenvalues of $H$; equals $9/5$ at every balanced order-six cut.}
+  {}
+  {thm:exchange-boundary}
+\ReaderAlias{sec:exchange-spectra}{p_1}{p_1^3}
+\ReaderSymbol{sec:exchange-spectra}{p_2}
+  {Second exchange moment}{Scalar $\operatorname{tr}(H^2)$}
+  {Purity $\operatorname{tr}(H^2)$; equals $33/25$ at every balanced order-six cut.}
+  {}
+  {thm:exchange-boundary}
+\ReaderSymbol{sec:exchange-spectra}{p_3}
+  {Third exchange moment}{Scalar $\operatorname{tr}(H^3)$}
+  {Sum of cubes of the eigenvalues of $H$, entering $s_{(2,1)}=(p_1^3-p_3)/3$.}
+  {}
+  {thm:exchange-boundary}
+
+% --- Scope: Four-set dichotomy (Ramsey step) ---
+\ReaderUse{scope:ramsey-step}{paper-start}{C}
+\ReaderUse{scope:ramsey-step}{paper-start}{d}
+\ReaderUse{scope:ramsey-step}{sec:exchange-spectra}{w}
+\ReaderSymbol{scope:ramsey-step}{x}
+  {First triangle edge sign}{Element of $\{\pm 1\}$}
+  {First of the three edge signs $(x,y,z)$ on a triangle inside a switched four-set.}
+  {}
+  {scope:ramsey-step}
+\ReaderSymbol{scope:ramsey-step}{y}
+  {Second triangle edge sign}{Element of $\{\pm 1\}$}
+  {Second of the three edge signs $(x,y,z)$ on a triangle inside a switched four-set.}
+  {}
+  {scope:ramsey-step}
+\ReaderSymbol{scope:ramsey-step}{z}
+  {Third triangle edge sign}{Element of $\{\pm 1\}$}
+  {Third of the three edge signs $(x,y,z)$ on a triangle inside a switched four-set.}
+  {}
+  {scope:ramsey-step}
+\ReaderSymbol{scope:ramsey-step}{R}
+  {Ramsey number}{Two-colour Ramsey function}
+  {Diagonal Ramsey number $R(3,3)=6$, forcing a monochromatic triangle in any two-colouring of $K_6$.}
+  {}
+  {scope:ramsey-step}
+
+% --- Section 5: Continuous control and Hermitian landscape ---
+\ReaderUse{sec:hermitian-landscape}{sec:intro}{K}
+\ReaderUse{sec:hermitian-landscape}{sec:order-six}{x}
+\ReaderUse{sec:hermitian-landscape}{sec:order-six}{x_i}
+\ReaderAlias{sec:hermitian-landscape}{x_i}{x_i^2}
+\ReaderUse{sec:hermitian-landscape}{sec:order-six}{D_x}
+\ReaderUse{sec:hermitian-landscape}{sec:order-six}{K_T}
+\ReaderUse{sec:hermitian-landscape}{sec:order-six}{Q_{T,+}}
+\ReaderUse{sec:hermitian-landscape}{sec:order-six}{Q_{T,-}}
+\ReaderUse{sec:hermitian-landscape}{sec:order-six}{i}
+\ReaderUse{sec:hermitian-landscape}{sec:orientation}{H}
+\ReaderUse{sec:hermitian-landscape}{sec:orientation}{h_3}
+\ReaderUse{sec:hermitian-landscape}{sec:orientation}{e_3}
+\ReaderUse{sec:hermitian-landscape}{sec:exchange-spectra}{p_1}
+\ReaderUse{sec:hermitian-landscape}{sec:exchange-spectra}{p_2}
+\ReaderUse{sec:hermitian-landscape}{sec:exchange-spectra}{s_{(2,1)}}
+\ReaderSymbol{sec:hermitian-landscape}{e_1}
+  {First elementary symmetric invariant}{Scalar $p_1(H)$}
+  {Sum of the three eigenvalues of $H(x)$, bounded by $9/5$ on $[-1,1]^6$.}
+  {}
+  {thm:continuous-control}
+\ReaderSymbol{sec:hermitian-landscape}{e_2}
+  {Second elementary symmetric invariant}{Scalar $e_2(H)$}
+  {Sum of pairwise products of eigenvalues of $H(x)$ (equivalently sum of squared $2\times 2$ minors of $K$), bounded by $24/25$.}
+  {}
+  {thm:continuous-control}
+\ReaderSymbol{sec:hermitian-landscape}{S_4}
+  {Schatten four-norm class}{Matrix norm subscript}
+  {Index of the Schatten $4$-norm in $p_2=\lVert K\rVert_{S_4}^4$, whose convexity reduces the maximum to cube vertices.}
+  {}
+  {thm:continuous-control}
+\ReaderSymbol{sec:hermitian-landscape}{\lambda_i}
+  {Gram eigenvalue}{Scalar in $[0,1]$}
+  {One of the three eigenvalues of the contraction Gram matrix $H(x)$.}
+  {}
+  {thm:continuous-control}
+\ReaderSymbol{sec:hermitian-landscape}{a}
+  {Largest eigenvalue}{Scalar in $[0,1]$}
+  {Largest of the sorted triple $a\ge b\ge c$ in the three-variable $s_{(2,1)}$ lemma.}
+  {}
+  {thm:continuous-control}
+\ReaderSymbol{sec:hermitian-landscape}{b}
+  {Middle eigenvalue}{Scalar in $[0,1]$}
+  {Middle eigenvalue in the sorted triple $a\ge b\ge c$ in the three-variable $s_{(2,1)}$ lemma.}
+  {}
+  {thm:continuous-control}
+\ReaderSymbol{sec:hermitian-landscape}{c}
+  {Smallest eigenvalue}{Scalar in $[0,1]$}
+  {Smallest of the sorted triple $a\ge b\ge c$ in the three-variable $s_{(2,1)}$ lemma.}
+  {}
+  {thm:continuous-control}
+\ReaderAlias{sec:hermitian-landscape}{c}{c^2}
+\ReaderSymbol{sec:hermitian-landscape}{u}
+  {Top eigenvalue pair sum}{Nonnegative scalar}
+  {Sum of the two largest eigenvalues $u=a+b$ in the three-variable optimization.}
+  {}
+  {thm:continuous-control}
+\ReaderAlias{sec:hermitian-landscape}{u}{u^2}
+\ReaderSymbol{sec:hermitian-landscape}{v}
+  {Top eigenvalue pair product}{Nonnegative scalar}
+  {Product of the two largest eigenvalues $v=ab$ in the three-variable optimization.}
+  {}
+  {thm:continuous-control}
+
+% --- Scope: Hermitian triangle holonomy (lines 648-791) ---
+\ReaderUse{scope:hermitian-triple}{sec:intro}{I}
+\ReaderUse{scope:hermitian-triple}{sec:intro}{K}
+\ReaderUse{scope:hermitian-triple}{sec:order-six}{x}
+\ReaderUse{scope:hermitian-triple}{sec:order-six}{D_x}
+\ReaderUse{scope:hermitian-triple}{sec:order-six}{i}
+\ReaderSymbol{scope:hermitian-triple}{j}
+  {Second index of a triple}{Integer in $\{0,\ldots,5\}$}
+  {The second index of a triple $T=\{i,j,k\}$.}
+  {}
+  {scope:hermitian-triple}
+\ReaderUse{scope:hermitian-triple}{sec:orientation}{h_3}
+\ReaderUse{scope:hermitian-triple}{sec:orientation}{e_3}
+\ReaderUse{scope:hermitian-triple}{sec:exchange-spectra}{p_1}
+\ReaderUse{scope:hermitian-triple}{sec:exchange-spectra}{p_2}
+\ReaderUse{scope:hermitian-triple}{sec:exchange-spectra}{s_{(2,1)}}
+\ReaderUse{scope:hermitian-triple}{sec:hermitian-landscape}{e_2}
+\ReaderSymbol{scope:hermitian-triple}{C}
+  {Hermitian conference matrix}{$6\times 6$ Hermitian matrix}
+  {A Hermitian conference matrix of order six: $C=C^*$, $C_{ii}=0$, $|C_{ij}|=1$ for $i\neq j$, and $C^2=5I$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderAlias{scope:hermitian-triple}{C}{C^*}
+\ReaderAlias{scope:hermitian-triple}{C}{C^2}
+\ReaderSymbol{scope:hermitian-triple}{C_{ij}}
+  {Off-diagonal conference entry}{Unit complex number}
+  {Unimodular entry $(i,j)$ of the Hermitian conference matrix $C$; diagonal entries $C_{ii}$ vanish.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderAlias{scope:hermitian-triple}{C_{ij}}{C_{ii}}
+\ReaderAlias{scope:hermitian-triple}{C_{ij}}{C_{jk}}
+\ReaderAlias{scope:hermitian-triple}{C_{ij}}{C_{ki}}
+\ReaderSymbol{scope:hermitian-triple}{T}
+  {Balanced triple}{Three-element subset $\{i,j,k\}$}
+  {A balanced triple of three indices in $\{0,\ldots,5\}$ defining a $3+3$ cut of $C$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{T^c}
+  {Complementary triple}{Three-element subset}
+  {The three indices complementary to the balanced triple $T$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{k}
+  {Third index of a triple}{Integer in $\{0,\ldots,5\}$}
+  {The third index of a triple $T=\{i,j,k\}$.}
+  {}
+  {scope:hermitian-triple}
+\ReaderSymbol{scope:hermitian-triple}{k=3}
+  {Parameter of Et-Taoui's family}{Integer}
+  {The parameter of Et-Taoui's conference matrices $C(a,b)$. The value $k=3$ gives order six.}
+  {}
+  {scope:hermitian-triple}
+\ReaderSymbol{scope:hermitian-triple}{A}
+  {Triangle principal block}{$3\times 3$ Hermitian matrix}
+  {The principal submatrix $C[T]$ on a balanced triple $T$, with characteristic polynomial $z^3-3z-2r_T$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderAlias{scope:hermitian-triple}{A}{A^2}
+\ReaderSymbol{scope:hermitian-triple}{R}
+  {Hermitian cross block}{$3\times 3$ complex matrix}
+  {The complementary cross submatrix $R=C[T,T^c]$ of the Hermitian conference matrix $C$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderAlias{scope:hermitian-triple}{R}{R^*}
+\ReaderSymbol{scope:hermitian-triple}{H_T}
+  {Triple exchange Gram matrix}{$3\times 3$ Hermitian matrix}
+  {The normalized cross-block Gram matrix $H_T=RR^*/5=I-A^2/5$ on the balanced triple $T$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{r_T}
+  {Real triangle holonomy}{Real scalar in $[-1,1]$}
+  {The real part $r_T=\operatorname{Re}(C_{ij}C_{jk}C_{ki})$ of the gauge-invariant phase product around triangle $T$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderAlias{scope:hermitian-triple}{r_T}{r_T^2}
+\ReaderSymbol{scope:hermitian-triple}{Q_+}
+  {Positive Hermitian eigenframe}{$6\times 3$ isometry}
+  {Orthonormal frame for the $+\sqrt 5$-eigenspace of the Hermitian conference matrix $C$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{Q_-}
+  {Negative Hermitian eigenframe}{$6\times 3$ isometry}
+  {Orthonormal frame for the $-\sqrt 5$-eigenspace of the Hermitian conference matrix $C$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderAlias{scope:hermitian-triple}{Q_-}{Q_-^*}
+\ReaderSymbol{scope:hermitian-triple}{K_C}
+  {Hermitian transfer block}{$3\times 3$ complex matrix}
+  {The transfer matrix $K_C(x)=Q_-^*D_xQ_+$ for a real control $x\in[-1,1]^6$ in a Hermitian conference matrix $C$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{a}
+  {First family parameter}{Unit complex parameter}
+  {First parameter in Et-Taoui's complex conference family $C(a,b)$, specialized here to $a=1$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{b}
+  {Second family parameter}{Unit complex parameter}
+  {Second parameter in Et-Taoui's family $C(1,b)$, with $r_T=\operatorname{Re}b$ sweeping $[-1,1]$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{t}
+  {Pareto parameter}{Real number in $[0,1]$}
+  {Parameter $t=r_T^2\in[0,1]$ sweeping the exact degree-three exchange Pareto segment.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{z}
+  {Spectral variable}{Indeterminate}
+  {Variable in the triangle characteristic polynomial $z^3-3z-2r_T$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderAlias{scope:hermitian-triple}{z}{z^3}
+\ReaderSymbol{scope:hermitian-triple}{h}
+  {Feasible symmetric-cube coordinate}{Real scalar}
+  {First coordinate of an arbitrary feasible triple $(h,s,e)$ in the Pareto dominance proof.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{s}
+  {Feasible mixed-sector coordinate}{Real scalar}
+  {Second coordinate of an arbitrary feasible triple $(h,s,e)$ in the Pareto dominance proof.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{e}
+  {Feasible exterior-cube coordinate}{Real scalar}
+  {Third coordinate of an arbitrary feasible triple $(h,s,e)$ in the Pareto dominance proof.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{L}
+  {Pareto lower endpoint}{Real scalar in $[0,1]$}
+  {Lower bound $\max\{0,(125s-196)/4\}$ for the dominating Pareto parameter $t$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{U}
+  {Pareto upper endpoint}{Real scalar in $[0,1]$}
+  {Upper bound $\min\{1,(317-125h)/4,(20-125e)/4\}$ for the dominating Pareto parameter $t$.}
+  {}
+  {thm:hermitian-landscape}
+\ReaderSymbol{scope:hermitian-triple}{z_T}
+  {Complex triangle holonomy}{Unit complex number}
+  {The gauge-invariant phase product $z_T=C_{ij}C_{jk}C_{ki}$ around a balanced triple $T$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:hermitian-triple}{\delta}
+  {Averaged holonomy defect}{Real scalar in $[0,1]$}
+  {The mean deficit $\delta(C)=1-\frac{1}{10}\sum_T r_T^2$ over the ten complementary balanced-cut pairs.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:hermitian-triple}{\overline e_3}
+  {Mean exterior sector}{Real scalar}
+  {Average of $e_3$ across the ten complementary balanced cuts, equal to $(16+4\delta)/125$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:hermitian-triple}{\overline h_3}
+  {Mean symmetric sector}{Real scalar}
+  {Average of $h_3$ across the ten complementary balanced cuts, equal to $(313+4\delta)/125$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:hermitian-triple}{\overline{s}_{(2,1)}}
+  {Mean mixed sector}{Real scalar}
+  {Average of $s_{(2,1)}$ across the ten complementary balanced cuts, equal to $(200-4\delta)/125$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:hermitian-triple}{d_{\mathbb R}}
+  {Frobenius distance to real class}{Nonnegative scalar}
+  {Unnormalized Frobenius distance $d_{\mathbb R}(C)$ from $C$ to the switching and permutation orbit of real order-six conference matrices.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:hermitian-triple}{\rho}
+  {Constant holonomy magnitude}{Scalar in $[0,1]$}
+  {Common value $\rho=|r_T|$ forced by cutwise constancy of any one degree-three sector.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:hermitian-triple}{S}
+  {Dephased five-by-five core}{Hermitian $5\times 5$ matrix}
+  {The $5\times 5$ principal block remaining after dephasing one row and column of $C$ to ones.}
+  {}
+  {thm:squared-rigidity}
+
+% --- Scope: Pentagon parity and Pfaffian proof (lines 791-811) ---
+\ReaderUse{scope:pentagon-proof}{sec:intro}{I}
+\ReaderUse{scope:pentagon-proof}{scope:hermitian-triple}{\rho}
+\ReaderAlias{scope:pentagon-proof}{\rho}{\rho^2}
+\ReaderUse{scope:pentagon-proof}{scope:hermitian-triple}{S}
+\ReaderAlias{scope:pentagon-proof}{S}{S^2}
+\ReaderSymbol{scope:pentagon-proof}{A}
+  {Real part sign matrix}{$5\times 5$ symmetric sign matrix}
+  {The zero-diagonal symmetric $\pm 1$ matrix in $S=\rho A+i\sqrt{1-\rho^2}B$, whose positive edges form a pentagon.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:pentagon-proof}{B}
+  {Imaginary part tournament}{$5\times 5$ skew sign matrix}
+  {The regular skew tournament matrix in $S=\rho A+i\sqrt{1-\rho^2}B$, with entries $b_{jk}\in\{\pm 1\}$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:pentagon-proof}{i}
+  {Imaginary unit}{Complex number $\sqrt{-1}$}
+  {Imaginary unit separating the real and skew parts of $S=\rho A+i\sqrt{1-\rho^2}B$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:pentagon-proof}{J}
+  {All-ones matrix}{$5\times 5$ matrix}
+  {The $5\times 5$ matrix of all ones appearing in $S^2=5I-J$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:pentagon-proof}{b_{03}}
+  {Skew tournament entry}{Element of $\{\pm 1\}$}
+  {Off-diagonal sign entry of the skew tournament $B$ in the pentagon parity identity.}
+  {}
+  {thm:squared-rigidity}
+\ReaderAlias{scope:pentagon-proof}{b_{03}}{b_{24}}
+\ReaderAlias{scope:pentagon-proof}{b_{03}}{b_{34}}
+\ReaderSymbol{scope:pentagon-proof}{\widetilde B}
+  {Bordered skew conference matrix}{$6\times 6$ integral skew matrix}
+  {The $6\times 6$ integral skew matrix obtained by bordering $B$ at $\rho=0$, satisfying $\widetilde B^2=-5I$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderAlias{scope:pentagon-proof}{\widetilde B}{\widetilde B^2}
+
+% --- Scope: Metric stability proof (lines 813-847) ---
+\ReaderUse{scope:stability-proof}{sec:intro}{I}
+\ReaderUse{scope:stability-proof}{scope:hermitian-triple}{C}
+\ReaderUse{scope:stability-proof}{scope:hermitian-triple}{T}
+\ReaderUse{scope:stability-proof}{scope:hermitian-triple}{z_T}
+\ReaderUse{scope:stability-proof}{scope:hermitian-triple}{\delta}
+\ReaderSymbol{scope:stability-proof}{R}
+  {Real conference representative}{$6\times 6$ real sign matrix}
+  {A real-orbit conference representative aligned with $C$ (global lower bound) or obtained by rounding dephased entries (local upper bound).}
+  {}
+  {thm:squared-rigidity}
+\ReaderAlias{scope:stability-proof}{R}{R^2}
+\ReaderSymbol{scope:stability-proof}{w_T}
+  {Real triangle product}{Element of $\{\pm 1\}$}
+  {Triangle sign product of the real representative $R$ on triple $T$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:stability-proof}{e}
+  {Triangle edge}{Unordered pair}
+  {An edge contained in the triple $T$, indexing entries $C_e$ and $R_e$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:stability-proof}{C_e}
+  {Hermitian edge entry}{Unit complex number}
+  {Entry of the Hermitian conference matrix $C$ on edge $e$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:stability-proof}{R_e}
+  {Real representative edge entry}{Element of $\{\pm 1\}$}
+  {Entry of the real representative $R$ on edge $e$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:stability-proof}{u}
+  {Upper-triangular entry}{Unit complex number}
+  {One of the ten off-root upper-triangular entries of dephased $C$ rounded to $\sigma(u)\in\{\pm 1\}$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:stability-proof}{\sigma}
+  {Sign rounding map}{Map to $\{\pm 1\}$}
+  {Nearest-sign rounding $\sigma(u)\in\{\pm 1\}$ of a unit complex number $u$.}
+  {}
+  {thm:squared-rigidity}
+\ReaderSymbol{scope:stability-proof}{x}
+  {Frobenius error norm}{Nonnegative scalar}
+  {The Frobenius distance $x=\lVert C-R\rVert_F$ between $C$ and its rounded real sign matrix $R$.}
+  {}
+  {thm:squared-rigidity}
+
+% --- Section 6: Balanced controls and calibrated readout ---
+\ReaderSymbol{sec:balanced-readout}{d}
+  {Dimension of the port spaces}{Positive integer}
+  {The dimension of each of the two orthogonal subspaces $V_+$ and $V_-$ of $\mathbb R^{2d}$. No conference matrix is assumed.}
+  {}
+  {prop:balance-obstruction}
+\ReaderUse{sec:balanced-readout}{sec:order-six}{\pi_T}
+\ReaderUse{sec:balanced-readout}{sec:order-six}{\varepsilon_T}
+\ReaderUse{sec:balanced-readout}{sec:order-six}{x_i}
+\ReaderUse{sec:balanced-readout}{sec:order-six}{Z_T}
+\ReaderUse{sec:balanced-readout}{sec:order-six}{T_0}
+\ReaderSymbol{sec:balanced-readout}{P_T}
+  {Transport permutation matrix}{$6\times 6$ permutation matrix}
+  {The permutation matrix of $\pi_T$, used to transport $C_0$ and its eigenframes to protocol $T$. In the decoder table, $P_T$ is given by the one-line form of $\pi_T$.}
+  {}
+  {sec:balanced-readout}
+\ReaderUse{sec:balanced-readout}{sec:order-six}{x}
+\ReaderUse{sec:balanced-readout}{sec:order-six}{K_T}
+\ReaderUse{sec:balanced-readout}{sec:orientation}{F_{\mathrm{ext}}}
+\ReaderSymbol{sec:balanced-readout}{Q_+}
+  {Frame of the input space}{$2d\times d$ isometry}
+  {An isometry onto the $d$-plane $V_+$ in the orthogonal splitting $V_+\oplus V_-=\mathbb R^{2d}$.}
+  {}
+  {prop:balance-obstruction}
+\ReaderSymbol{sec:balanced-readout}{V_+}
+  {Input space}{Subspace of $\mathbb R^{2d}$}
+  {First $d$-dimensional subspace in an orthogonal splitting $V_+\oplus V_-=\mathbb R^{2d}$.}
+  {}
+  {prop:balance-obstruction}
+\ReaderSymbol{sec:balanced-readout}{V_-}
+  {Output space}{Subspace of $\mathbb R^{2d}$}
+  {Second $d$-dimensional subspace in an orthogonal splitting $V_+\oplus V_-=\mathbb R^{2d}$.}
+  {}
+  {prop:balance-obstruction}
+\ReaderSymbol{sec:balanced-readout}{S}
+  {Negative support}{Subset of paths}
+  {Subset of coordinates where a Boolean path control takes the value $-1$.}
+  {}
+  {prop:balance-obstruction}
+\ReaderSymbol{sec:balanced-readout}{K_S}
+  {Boolean cross block}{Linear map $V_+\to V_-$}
+  {The part of the path control that maps $V_+$ to $V_-$, equal to $-2Q_-^{\mathsf T}P_SQ_+$ for negative support $S$.}
+  {}
+  {prop:balance-obstruction}
+\ReaderSymbol{sec:balanced-readout}{P_S}
+  {Support coordinate projection}{Diagonal projector}
+  {Orthogonal projection onto the coordinates in the negative support $S$.}
+  {}
+  {prop:balance-obstruction}
+\ReaderSymbol{sec:balanced-readout}{Q_-}
+  {Frame of the output space}{$2d\times d$ isometry}
+  {Isometry onto the complementary $d$-plane $V_-$ in the orthogonal splitting.}
+  {}
+  {prop:balance-obstruction}
+\ReaderAlias{sec:balanced-readout}{Q_-}{Q_-^{\mathsf T}}
+\ReaderSymbol{sec:balanced-readout}{P_F}
+  {Filled-fermion event probability}{Scalar $|\det K_T|^2$}
+  {Probability $P_F=|\det K_T|^2=16/125$ of a filled three-fermion transfer at a balanced control.}
+  {}
+  {sec:balanced-readout}
+\ReaderSymbol{sec:balanced-readout}{P_B}
+  {Collision-free bosonic probability}{Scalar $|\operatorname{per} K_T|^2$}
+  {Calibrated collision-free three-boson probability $P_B(111\mid 111)$ in the pivot port gauge.}
+  {}
+  {sec:balanced-readout}
+\ReaderSymbol{sec:balanced-readout}{T_1}
+  {Additional marked protocols}{Synthematic total}
+  {$T_j$ is the total in position $j+1$ when the six totals are ordered by the one-line forms of their permutations $\pi_T$.}
+  {}
+  {sec:balanced-readout}
+\ReaderAlias{sec:balanced-readout}{T_1}{T_2}
+\ReaderAlias{sec:balanced-readout}{T_1}{T_3}
+\ReaderAlias{sec:balanced-readout}{T_1}{T_4}
+\ReaderAlias{sec:balanced-readout}{T_1}{T_5}
+
+% --- Section 7: Photonic design limit ---
+\ReaderUse{sec:photonic-limit}{sec:order-six}{T}
+\ReaderUse{sec:photonic-limit}{sec:order-six}{x}
+\ReaderUse{sec:photonic-limit}{sec:order-six}{x_i}
+\ReaderAlias{sec:photonic-limit}{x_i}{x_i^2}
+\ReaderUse{sec:photonic-limit}{sec:order-six}{D_x}
+\ReaderUse{sec:photonic-limit}{sec:order-six}{K_T}
+\ReaderUse{sec:photonic-limit}{sec:order-six}{U_T}
+\ReaderUse{sec:photonic-limit}{sec:order-six}{Q_{T,+}}
+\ReaderUse{sec:photonic-limit}{sec:order-six}{Q_{T,-}}
+\ReaderUse{sec:photonic-limit}{sec:orientation}{H}
+\ReaderSymbol{sec:photonic-limit}{P_F}
+  {Filled fermionic probability}{Real number in $[0,1]$}
+  {Probability $P_F=|\det K_T|^2$ of a filled three-fermion transfer, equal to $16/125$ at every balanced control.}
+  {}
+  {sec:photonic-limit}
+\ReaderSymbol{sec:photonic-limit}{O_T}
+  {Six-mode eigenport mesh}{$6\times 6$ orthogonal matrix}
+  {The orthogonal matrix $O_T=[Q_{T,+}\ Q_{T,-}]$ compiled into fifteen adjacent-mode Givens rotations.}
+  {}
+  {sec:photonic-limit}
+\ReaderAlias{sec:photonic-limit}{O_T}{O_T^{\mathsf T}}
+\ReaderSymbol{sec:photonic-limit}{\widehat Z_T}
+  {Reconstructed Joubert amplitude}{Estimated scalar}
+  {Tomographically reconstructed determinant amplitude for marked protocol $T$.}
+  {}
+  {sec:photonic-limit}
+\ReaderAlias{sec:photonic-limit}{\widehat Z_T}{\widehat Z_T^3}
+\ReaderSymbol{sec:photonic-limit}{r_1}
+  {Linear Segre residual}{Scalar $\sum_T \widehat Z_T$}
+  {Linear structural null residual testing whether the six reconstructed amplitudes obey $\sum_T Z_T=0$.}
+  {}
+  {sec:photonic-limit}
+\ReaderSymbol{sec:photonic-limit}{r_3}
+  {Cubic Segre residual}{Scalar $\sum_T \widehat Z_T^3$}
+  {Cubic structural null residual testing whether the six reconstructed amplitudes obey $\sum_T Z_T^3=0$.}
+  {}
+  {sec:photonic-limit}
+
+% --- Scope: Determinant perturbation bound ---
+\ReaderSymbol{scope:perturbation}{K}
+  {Contraction block}{$3\times3$ matrix}
+  {A $3\times3$ transfer block with $\lVert K\rVert_2\le1$; the block $K+E$ is also a contraction.}
+  {}
+  {scope:perturbation}
+\ReaderSymbol{scope:perturbation}{E}
+  {Transfer perturbation}{$3\times 3$ error matrix}
+  {Additive perturbation matrix $E$ between two contraction blocks $K$ and $K+E$.}
+  {}
+  {sec:photonic-limit}
+\ReaderSymbol{scope:perturbation}{t}
+  {Interpolation parameter}{Scalar in $[0,1]$}
+  {Linear path parameter along the segment $K+tE$ used to integrate the determinant derivative.}
+  {}
+  {scope:perturbation}

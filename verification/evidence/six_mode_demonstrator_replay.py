@@ -28,6 +28,24 @@ def givens(a, b, theta):
     return result
 
 
+def words_from_totals(protocols, cuts):
+    """The words up to a common sign, from the action of path permutations on totals and cuts. No matrix is used."""
+    total = [((0, 1), (2, 3), (4, 5)), ((0, 2), (1, 4), (3, 5)), ((0, 3), (1, 5), (2, 4)),
+             ((0, 4), (1, 3), (2, 5)), ((0, 5), (1, 2), (3, 4))]
+
+    def move(p):
+        return frozenset(frozenset(frozenset(p[a] for a in edge) for edge in factor) for factor in total)
+
+    first, sign = {}, {}
+    for p in itertools.permutations(range(6)):
+        first.setdefault(move(p), p)
+        odd = sum(a > b for a, b in itertools.combinations(p, 2)) % 2
+        key = move(p), frozenset(p[:3])
+        assert sign.setdefault(key, -1 if odd else 1) == (-1 if odd else 1)
+    assert sorted(first.values()) == [tuple(p) for p in protocols]
+    return [[sign[move(p), frozenset(cut)] for cut in cuts] for p in protocols]
+
+
 def main() -> None:
     data = json.loads(PATH.read_text())
     assert data["schema"] == "golden-six-mode-demonstrator-v1"
@@ -49,7 +67,12 @@ def main() -> None:
     assert Fraction(data["controls"]["balanced"]["fermion_probability"]["probability"]) == Fraction(16, 125)
     assert Fraction(data["controls"]["balanced"]["intrinsic_uniform_boson_average"]) == Fraction(313, 1250)
 
-    words = [tuple(word) for word in data["simplex_decoder"]["six_words"]]
+    decoder = data["simplex_decoder"]
+    assert decoder["protocols"] == network["six_protocol_path_permutations"]
+    derived = words_from_totals(decoder["protocols"], decoder["cut_representatives"])
+    common = decoder["six_words"][0][0] * derived[0][0]
+    assert decoder["six_words"] == [[common * value for value in word] for word in derived]
+    words = [tuple(word) for word in decoder["six_words"]]
     assert len(set(words)) == 6
     for left, right in itertools.combinations(words, 2):
         assert sum(a != b for a, b in zip(left, right)) == 6

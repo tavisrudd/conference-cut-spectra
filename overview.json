@@ -1,0 +1,66 @@
+{
+  "context": "A real symmetric [conference matrix](term:conference-matrix) has zeros on the diagonal, entries \\(\\pm1\\) elsewhere, and orthogonal rows. Split its indices into two equal halves and let \\(R\\) be the block that joins them. Can the spectrum of \\(RR^{\\mathsf T}\\) be the same for every split? [Bodmann and Paulsen](source:bp) and [Hoffman and Solazzo](source:hs) studied a related question about small blocks on the diagonal, for codes that survive erasures. This paper proves that for \\(R\\) it happens only in orders two and six. At order six it also treats Hermitian matrices, whose entries are complex numbers of modulus one. There the spectrum of a split depends on one number, the squared real [holonomy](term:triangle-holonomy) of a triangle.",
+  "results": [
+    [
+      "thm:general-exchange-rigidity",
+      "The spectrum is the same for every split only in orders two and six. Order two is trivial, and order four does not occur."
+    ],
+    [
+      "thm:squared-rigidity",
+      "For Hermitian matrices of order six, the spectrum is constant exactly when a change of phases and a reordering make the matrix real."
+    ]
+  ],
+  "matters": [
+    "In an interferometer built from a real matrix of order six, the twenty balanced settings have [the same singular values](result:thm:exchange-boundary). No measurement that depends on these alone can tell the settings apart. Once the ports are oriented, [the sign of a determinant](result:thm:orbit-boundary) gives one more bit.",
+    "The balanced settings are also the best ones. Among all real settings between \\(-1\\) and \\(1\\), [only they](result:thm:continuous-control) give three fermions the greatest probability of passing together. The same settings are best for the total over all inputs of three bosons.",
+    "Complex entries bring a trade-off. When the squared holonomy falls from \\(1\\) to \\(0\\), [the fermionic and bosonic values both rise](result:thm:hermitian-landscape) and the value for mixed symmetry falls."
+  ],
+  "figure": {
+    "title": "Which settings give the same spectrum?",
+    "text": "Set six signs. The indices with sign \\(-1\\) form the half \\(Y\\). The matrix \\(K\\) is the part of the diagonal matrix of signs that takes one eigenspace of the conference matrix to the other, and \\(H=K^{\\mathsf T}K\\). With three signs of each kind the spectrum of \\(H\\) never changes. Reverse all six signs and only the sign of \\(\\det K\\) changes. With any other choice \\(K\\) has rank at most two."
+  },
+  "sources": {
+    "bp": {
+      "url": "https://doi.org/10.1016/j.laa.2005.02.016",
+      "title": "Frames, graphs and erasures",
+      "citation": "B. G. Bodmann and V. I. Paulsen, Linear Algebra and its Applications 404 (2005), 118–146",
+      "text": "Relates the error after several erasures in a two-uniform frame to a graph attached to the frame."
+    },
+    "hs": {
+      "url": "https://doi.org/10.1016/j.laa.2012.01.024",
+      "title": "Complex equiangular tight frames and erasures",
+      "citation": "T. R. Hoffman and J. P. Solazzo, Linear Algebra and its Applications 437 (2012), 549–558",
+      "text": "Shows that nontrivial complex frames can behave uniformly under three erasures, and that they come from one class of frames."
+    }
+  },
+  "terms": {
+    "conference-matrix": {
+      "title": "Conference matrix",
+      "text": "A conference matrix of order \\(n\\) has zeros on the diagonal and entries of modulus one elsewhere, and satisfies \\(CC^*=(n-1)I\\). If it is real and symmetric, the entries off the diagonal are \\(\\pm1\\) and \\(C^2=(n-1)I\\). Its eigenvalues are then \\(\\sqrt{n-1}\\) and \\(-\\sqrt{n-1}\\), each on a space of dimension \\(n/2\\).",
+      "pictures": [],
+      "more": {
+        "text": "Et-Taoui on complex conference matrices",
+        "url": "https://arxiv.org/abs/1409.5720"
+      }
+    },
+    "triangle-holonomy": {
+      "title": "Holonomy of a triangle",
+      "text": "Take three indices \\(i,j,k\\) of a Hermitian conference matrix and multiply the entries around the triangle, \\(C_{ij}C_{jk}C_{ki}\\). A change of phases of the rows, with the opposite change of the columns, leaves this product as it is. Its real part \\(r\\) lies between \\(-1\\) and \\(1\\). At order six \\(r^2\\) determines the spectrum for the split into \\(\\{i,j,k\\}\\) and the other three indices. For a real matrix \\(r^2=1\\).",
+      "pictures": [],
+      "more": {
+        "text": "Theorem 5.2 in the paper",
+        "url": "https://tavisrudd.github.io/conference-cut-spectra/conference_cut_spectra.pdf#page=9"
+      }
+    }
+  },
+  "related": [
+    {
+      "paper": "clebsch-passages",
+      "relation": "Relates the six marked conference matrices used here to an icosahedral double cover. It also recovers every symmetric conference matrix of order at least ten, up to switching and sign, from its blocks of size four."
+    },
+    {
+      "paper": "chordal-conference-reconstruction",
+      "relation": "Uses the same conference matrix of order six to find the singular members of a pencil of cubic threefolds."
+    }
+  ]
+}

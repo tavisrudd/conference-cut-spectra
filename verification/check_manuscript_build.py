@@ -24,7 +24,7 @@ this check.
 The TeX toolchain must come from the paper's pinned flake rather than the
 mutable flake registry, so that the engine version, and with it the embedded
 producer string and font subset tags, are fixed. Invoke through
-``nix develop .#manuscript --command python3 verification/check_manuscript_build.py``.
+``nix develop path:./toolchain#manuscript --command python3 verification/check_manuscript_build.py``.
 """
 
 from __future__ import annotations
@@ -67,6 +67,9 @@ def deterministic_environment() -> dict[str, str]:
 def build_pdf(build_root: Path) -> bytes:
     """Build the manuscript from a clean copy of the tracked source."""
     shutil.copy2(PAPER / SOURCE, build_root / SOURCE)
+    annotations = PAPER / "reader-annotations.tex"
+    if annotations.is_file():
+        shutil.copy2(annotations, build_root / annotations.name)
     for extra in PAPER.glob("*.bib"):
         shutil.copy2(extra, build_root / extra.name)
 

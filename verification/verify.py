@@ -37,7 +37,8 @@ def digest(path: Path) -> str:
 def verify_public_hygiene() -> None:
     for path in sorted(PAPER_ROOT.rglob("*")):
         relative_path = path.relative_to(PAPER_ROOT)
-        if any(part in {".venv", "__pycache__"} for part in relative_path.parts):
+        if (any(part in {".venv", "__pycache__"} for part in relative_path.parts)
+                or relative_path.name == "reader-review.json"):
             continue
         relative = str(relative_path)
         assert not INTERNAL_ID.search(relative), f"internal identifier in filename: {relative}"
@@ -120,6 +121,17 @@ def network_error(network: dict, decimal_places: int | None = None) -> float:
         for i in range(size)
         for j in range(size)
     )
+
+
+def verify_decoder_table(decoder: dict) -> None:
+    """The printed three-cut table must show the certified signs of each protocol."""
+    lines = (PAPER_ROOT / "conference_cut_spectra.tex").read_text(encoding="utf-8").splitlines()
+    names = "".join("&" + "".join(map(str, protocol)) for protocol in decoder["protocols"])
+    signs = ["".join("+" if word[p] > 0 else "-" for p in decoder["example_three_cut_classifier_zero_based"])
+             for word in decoder["six_words"]]
+    row = "".join(f"&\\({a}{{{b}}}{c}\\)" for a, b, c in signs)
+    assert "\\(P_T\\) " + names + "\\\\" in lines, "protocol row of the decoder table"
+    assert "signs " + row + "\\\\" in lines, "sign row of the decoder table"
 
 
 def build_certificate() -> dict:
@@ -205,6 +217,8 @@ def build_certificate() -> dict:
 
     decoder = demonstrator["simplex_decoder"]
     words = decoder["six_words"]
+    assert decoder["protocols"] == demonstrator["logical_network"]["six_protocol_path_permutations"]
+    verify_decoder_table(decoder)
     distances = pairwise_distances(words)
     assert distances == [6] * math.comb(6, 2)
     three = decoder["example_three_cut_classifier_zero_based"]
@@ -264,6 +278,7 @@ def build_certificate() -> dict:
                     "example_five_cycle_zero_based"
                 ],
                 "number_of_three_cut_classifiers": 60,
+                "protocols": decoder["protocols"],
                 "six_words": words,
                 "three_cut_signatures": [
                     [word[index] for index in three] for word in words

@@ -7,7 +7,8 @@ export FORCE_SOURCE_DATE = 1
 
 # The pinned toolchain: same nixpkgs revision as every other paper, so the tracked
 # PDF is reproducible here, in a standalone copy, and on another machine.
-TEXSHELL ?= nix develop .\#manuscript --command
+# toolchain/ holds only the flake files, so Nix does not copy the paper into its store.
+TEXSHELL ?= nix develop 'path:./toolchain\#manuscript' --command
 LATEXMK ?= $(TEXSHELL) latexmk
 LATEXMK_FLAGS ?= -xelatex -interaction=nonstopmode -halt-on-error
 UV ?= uv

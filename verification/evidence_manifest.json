@@ -1,12 +1,12 @@
 {
   "files": {
     "Makefile": {
-      "bytes": 1781,
-      "sha256": "9cb47945d435f2e7170c604fa20c65c412257d28bc124c8a5a0f53565ffd5dcc"
+      "bytes": 1886,
+      "sha256": "d53029a38290a1a70d81ac742867c7f61b9be054cb61786d0213e108d4be763d"
     },
     "conference_cut_spectra.tex": {
-      "bytes": 54594,
-      "sha256": "9b8d83513d0d83441661df9843e573e9138b870826bf5dbf22aa10a8bb0982e1"
+      "bytes": 57986,
+      "sha256": "2e089ce1778477191f8b5328682aefe090a887eb17bb76d40c2de53077b916a8"
     },
     "pyproject.toml": {
       "bytes": 165,
@@ -17,16 +17,16 @@
       "sha256": "c5e83e0c87502449b5ec6fa77fde427f7f40d69eec1467dd55bbbbe04a95354f"
     },
     "verification/EVIDENCE.md": {
-      "bytes": 2929,
-      "sha256": "bb28756fe4bf6abf15c6acff91b7748de72e6f3cd34854b2899ffda7739f8063"
+      "bytes": 3098,
+      "sha256": "7005d898a7a6a5f0981ac4d61bde3575d4db6caa4f24b77ff6cebb5f6960d589"
     },
     "verification/README.md": {
       "bytes": 2011,
       "sha256": "09d2fa82687e704cf29e2d680eb3204df45525f6d714578e748f660a8a34ebeb"
     },
     "verification/check_manuscript_build.py": {
-      "bytes": 4874,
-      "sha256": "be943749107e072af0117d0be1dea58f0a5be94522bc21254461f9f4378addd6"
+      "bytes": 5035,
+      "sha256": "7764428890b468d203cf39c4996a62e5d7b78afeb2eb3054f994e1db5c44d7f3"
     },
     "verification/evidence/anomaly_inverse.json": {
       "bytes": 14269,
@@ -53,28 +53,28 @@
       "sha256": "0d6706c87b90850d5e478bce6a4aa25d5add791d2ca79681230544b04af28644"
     },
     "verification/evidence/six_mode_demonstrator.json": {
-      "bytes": 12556,
-      "sha256": "9d178f3e6af9728ebd3e22a9792b04be6a31fccba3854a4d2fd20d4154c22aea"
+      "bytes": 13195,
+      "sha256": "295209e165ae50a093898d3bee93f6b05e0cd4a42261d0247b3dd1c103ce6dd8"
     },
     "verification/evidence/six_mode_demonstrator.py": {
-      "bytes": 13006,
-      "sha256": "55fff8fd2327ef3cccd61d7c3de95e8a2956d03106930dfbcdfac7fc2904b4ab"
+      "bytes": 13856,
+      "sha256": "56739689a76922f5ea920b3fe7af66d04b398e6c12e3ae18ce374c95f4bb09b8"
     },
     "verification/evidence/six_mode_demonstrator_replay.py": {
-      "bytes": 2564,
-      "sha256": "812a9a72ed57f5c65f26f7d58e802b741ce97173a9c32d6c5d4f853ead4c5caf"
+      "bytes": 3779,
+      "sha256": "90810ccda6ea0a12673759af2dc4494124e995aff01ee890bb5b1b002814acf4"
     },
     "verification/evidence_certificate.json": {
-      "bytes": 10101,
-      "sha256": "582d5a1e8bfb5c7fe3a7028097fbb9e3069c3508f447fd7af3a961954c682ad8"
+      "bytes": 10718,
+      "sha256": "d9b6ce75360438920ef991a57b10fb3162d90eb7e922e827de4c44c20c2ccc07"
     },
     "verification/lint_tex_spacing.py": {
       "bytes": 1499,
       "sha256": "511eb6837ec3b59769f4a2e3d76a9658403907f270246e9d739bec1afcc345e0"
     },
     "verification/verify.py": {
-      "bytes": 15363,
-      "sha256": "fb54ef36bd79dbc2d9b2ba1296a4d6daf008a55e6865724f89e0f921b9dd599b"
+      "bytes": 16324,
+      "sha256": "b02d2eda25ab223a3e6e5a1356a2103f0ae673ae425a242eba97ac0270afdf16"
     }
   },
   "schema": "conference-cut-spectra-manifest-v1"

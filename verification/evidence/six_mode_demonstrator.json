@@ -408,82 +408,133 @@
     "guaranteed_sign_error_correction_full_ten": 2,
     "matched_filter": "argmax_T <y,r_T>",
     "number_of_three_cut_classifiers": 60,
-    "orientation_boundary": "the relative word does not distinguish C from -C",
+    "orientation_boundary": "reversing the common orientation negates all six words",
     "pairwise_hamming_distance": 6,
+    "protocols": [
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        5,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        3,
+        5
+      ],
+      [
+        0,
+        1,
+        2,
+        4,
+        5,
+        3
+      ],
+      [
+        0,
+        1,
+        2,
+        5,
+        3,
+        4
+      ],
+      [
+        0,
+        1,
+        2,
+        5,
+        4,
+        3
+      ]
+    ],
     "six_words": [
       [
         -1,
         -1,
-        -1,
-        -1,
-        -1,
-        -1,
-        1,
-        1,
-        1,
-        -1
-      ],
-      [
-        -1,
-        -1,
-        1,
-        1,
         1,
         1,
         1,
         -1,
         1,
-        1
-      ],
-      [
-        -1,
         1,
-        1,
-        -1,
-        1,
-        -1,
-        -1,
-        -1,
         -1,
         -1
       ],
       [
         1,
+        1,
         -1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1,
         -1,
         1,
         -1,
         -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
         -1,
         -1,
         -1,
         1
       ],
       [
-        1,
-        1,
-        -1,
         -1,
         1,
         1,
         -1,
+        -1,
         1,
         1,
-        1
+        -1,
+        1,
+        -1
       ],
       [
         1,
+        -1,
+        -1,
         1,
-        1,
+        -1,
         1,
         -1,
         1,
         1,
-        1,
-        -1,
         -1
       ]
-    ]
+    ],
+    "word_definition": "entry [T][cut] is the sign of Z_T with -1 on the cut; T_0 has the pivot-frame orientation"
   },
   "state_quality": {
     "benchmark_fourfold_rate_hz": 1.1,

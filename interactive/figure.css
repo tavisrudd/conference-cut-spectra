@@ -1,0 +1,25 @@
+.ccs-fig .ccs-sign-row { display:grid; grid-template-columns:repeat(6,1fr); gap:.25em; margin:.5em 0 }
+.ccs-fig .ccs-sign-row button { display:grid; justify-items:center; gap:.1em; border:1px solid var(--rule); border-radius:2px; padding:.25em .15em }
+.ccs-fig .ccs-sign-row button[aria-pressed=true] { border-color:var(--rust) }
+.ccs-fig .ccs-sign-row span { font-size:var(--fs-note); color:var(--muted) }
+.ccs-fig svg .ccs-axis { stroke:var(--muted); stroke-width:1.4 }
+.ccs-fig svg .ccs-tick { stroke:var(--muted); stroke-width:1 }
+.ccs-fig svg .ccs-tick-label { fill:var(--muted) }
+.ccs-fig svg .ccs-sub { fill:var(--ink) }
+.ccs-fig svg .ccs-note { fill:var(--muted) }
+.ccs-fig svg .ccs-dot-warm { fill:var(--rust) }
+.ccs-fig svg .ccs-dot-cool { fill:var(--blue) }
+.ccs-fig svg .ccs-pareto { stroke:var(--blue); stroke-width:2.4 }
+.ccs-fig svg .ccs-end { fill:var(--paper); stroke:var(--blue); stroke-width:1.6 }
+.ccs-fig svg .ccs-marker { fill:var(--rust); stroke:var(--paper); stroke-width:1.4 }
+.ccs-fig svg .ccs-cell { fill:none; stroke:var(--rule); stroke-width:.8 }
+.ccs-fig svg .ccs-cross { fill:color-mix(in srgb,var(--blue) 12%,transparent) }
+.ccs-fig svg .ccs-cut { stroke:var(--rust); stroke-width:1.6; stroke-dasharray:3 2 }
+.ccs-fig svg .ccs-pos { fill:var(--blue) }
+.ccs-fig svg .ccs-neg { fill:var(--rust) }
+.ccs-fig svg .ccs-zero { fill:var(--muted) }
+.ccs-fig svg .ccs-idx-warm { fill:var(--rust) }
+.ccs-fig svg .ccs-idx-cool { fill:var(--blue) }
+.ccs-fig svg .ccs-ok { fill:var(--blue) }
+.ccs-fig svg .ccs-warn { fill:var(--rust) }
+.ccs-fig .ccs-term { white-space:nowrap }

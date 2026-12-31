@@ -72,43 +72,51 @@ def decompose_orthogonal(matrix: list[list[float]]) -> tuple[list[dict[str, obje
     return netlist, signs, max_error(matrix, reconstruction)
 
 
-def conference(bits: tuple[int, ...]) -> tuple[tuple[int, ...], ...]:
-    edges = tuple(itertools.combinations(range(1, N), 2))
-    matrix = [[0] * N for _ in range(N)]
-    for i in range(1, N):
-        matrix[0][i] = matrix[i][0] = 1
-    for bit, (i, j) in zip(bits, edges):
-        matrix[i][j] = matrix[j][i] = -1 if bit else 1
-    return tuple(tuple(row) for row in matrix)
+BASE = ((0, 1, 1, 1, -1, -1), (1, 0, -1, -1, -1, -1), (1, -1, 0, 1, 1, -1),
+        (1, -1, 1, 0, -1, 1), (-1, -1, 1, -1, 0, -1), (-1, -1, -1, 1, -1, 0))
 
 
-def is_conference(matrix: tuple[tuple[int, ...], ...]) -> bool:
-    return all(sum(matrix[i][k] * matrix[k][j] for k in range(N)) == 5 * int(i == j)
-               for i in range(N) for j in range(N))
-
-
-def det3(matrix: list[list[int]]) -> int:
+def det3(matrix: list[list[float]]) -> float:
     return (matrix[0][0] * (matrix[1][1] * matrix[2][2] - matrix[1][2] * matrix[2][1])
             - matrix[0][1] * (matrix[1][0] * matrix[2][2] - matrix[1][2] * matrix[2][0])
             + matrix[0][2] * (matrix[1][0] * matrix[2][1] - matrix[1][1] * matrix[2][0]))
 
 
-def sign_word(matrix: tuple[tuple[int, ...], ...]) -> tuple[int, ...]:
+def parity(permutation: list[int]) -> int:
+    return -1 if sum(a > b for a, b in itertools.combinations(permutation, 2)) % 2 else 1
+
+
+def protocol_word(permutation: list[int], cuts: list[tuple[int, ...]]) -> list[int]:
+    """Signs of Z_T at the cuts, for the protocol that the path permutation carries from T_0.
+
+    Z_T is a multiple of the triangle cubic of C_T, times the parity of the permutation. The sign in front
+    makes the word of T_0 the signs of det K in the pivot frames.
+    """
+    matrix = [[0] * N for _ in range(N)]
+    for i in range(N):
+        for j in range(N):
+            matrix[permutation[i]][permutation[j]] = BASE[i][j]
     word = []
-    for tail in itertools.combinations(range(1, N), 2):
-        left = (0,) + tail
-        right = tuple(i for i in range(N) if i not in left)
-        determinant = det3([[matrix[i][j] for j in right] for i in left])
-        assert abs(determinant) == 4
-        word.append(determinant // 4)
-    return tuple(word)
+    for cut in cuts:
+        x = [-1 if i in cut else 1 for i in range(N)]
+        cubic = sum(matrix[i][j] * matrix[j][k] * matrix[k][i] * x[i] * x[j] * x[k]
+                    for i, j, k in itertools.combinations(range(N), 3))
+        assert abs(cubic) == 8
+        word.append(-parity(permutation) * cubic // 8)
+    return word
 
 
-def simplex_schedule() -> dict[str, object]:
-    matrices = [conference(bits) for bits in itertools.product((0, 1), repeat=10)]
-    words = sorted({sign_word(matrix) for matrix in matrices if is_conference(matrix)})
-    assert len(words) == 6
+def simplex_schedule(protocols: list[list[int]], q_plus: list[list[float]],
+                     q_minus: list[list[float]]) -> dict[str, object]:
     cuts = [(0,) + tail for tail in itertools.combinations(range(1, N), 2)]
+    words = [protocol_word(protocol, cuts) for protocol in protocols]
+    assert len({tuple(word) for word in words}) == 6
+    assert protocols[0] == list(range(N))
+    for cut, sign in zip(cuts, words[0]):
+        signed = [[-value if i in cut else value for value in row] for i, row in enumerate(q_plus)]
+        assert det3(mm(transpose(q_minus), signed)) * sign > 0
+    # The linear Segre equation fixes the six signs relative to one another.
+    assert all(sum(word[position] for word in words) == 0 for position in range(10))
     classifiers = [positions for positions in itertools.combinations(range(10), 3)
                    if len({tuple(word[p] for p in positions) for word in words}) == 6]
     assert len(classifiers) == 60
@@ -118,14 +126,16 @@ def simplex_schedule() -> dict[str, object]:
     assert len({tuple(word[p] for p in cycle_positions) for word in words}) == 6
     return {
         "cut_representatives": [list(cut) for cut in cuts],
-        "six_words": [list(word) for word in words],
+        "protocols": [list(protocol) for protocol in protocols],
+        "six_words": words,
+        "word_definition": "entry [T][cut] is the sign of Z_T with -1 on the cut; T_0 has the pivot-frame orientation",
         "example_three_cut_classifier_zero_based": list(classifiers[0]),
         "number_of_three_cut_classifiers": len(classifiers),
         "example_five_cycle_zero_based": list(cycle_positions),
         "matched_filter": "argmax_T <y,r_T>",
         "pairwise_hamming_distance": 6,
         "guaranteed_sign_error_correction_full_ten": 2,
-        "orientation_boundary": "the relative word does not distinguish C from -C",
+        "orientation_boundary": "reversing the common orientation negates all six words",
     }
 
 
@@ -227,7 +237,7 @@ def build() -> dict[str, object]:
             "mesh_or_copy_mismatch": "breaks the shared conference carrier; the linear residual sum Z_T is the first falsifiable null",
             "determinant_lipschitz_bound": "for contraction blocks, |det(K+E)-det(K)| <= 3 ||E||_2",
         },
-        "simplex_decoder": simplex_schedule(),
+        "simplex_decoder": simplex_schedule(source["six_protocols"]["lexicographic_representatives"], q_plus, q_minus),
         "literature_benchmarks": {
             "fermion_emulation": "Matthews et al. 2013 demonstrated two particles and proposed N-particle/N-copy emulation",
             "antisymmetric_qutrit_resource": "Goyal et al. 2014 give a two-beam-splitter preparation proposal; no experiment located",
